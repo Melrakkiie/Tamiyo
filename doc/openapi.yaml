@@ -977,6 +977,53 @@ paths:
         "500":
           $ref: "#/components/responses/InternalError"
 
+  /effects/{oracle_id}:
+    get:
+      tags: [cards]
+      summary: What a card does in play
+      description: >
+        At most five effects of a card, the most telling first, from the
+        oracle tags of Scryfall Tagger narrowed to a reviewed list. A card has
+        its tags and every ancestor of theirs; an effect is left out when a
+        narrower one of the card descends from it. The order is priority, then
+        number of cards (fewest first), then slug. The tags are downloaded in
+        the background once a day.
+      parameters:
+        - name: oracle_id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+          description: The card's Scryfall oracle id.
+      responses:
+        "200":
+          description: >
+            The effects, empty for an unknown card or one with no listed
+            effect.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CardEffects"
+        "400":
+          description: oracle_id is not a UUID
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "500":
+          $ref: "#/components/responses/InternalError"
+        "503":
+          description: >
+            The tags have never been downloaded yet. The body is
+            {"error": "effects are not available yet"}.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+
   /cards/{id}:
     parameters:
       - $ref: "#/components/parameters/CardID"
@@ -4375,6 +4422,29 @@ components:
             $ref: "#/components/schemas/Error"
 
   schemas:
+    CardEffects:
+      type: object
+      properties:
+        effects:
+          type: array
+          maxItems: 5
+          items:
+            $ref: "#/components/schemas/CardEffect"
+      required: [effects]
+
+    CardEffect:
+      type: object
+      properties:
+        name:
+          type: string
+          description: The effect's French name.
+          example: Double les jetons
+        slug:
+          type: string
+          description: Its current Tagger slug, for a Scryfall otag search.
+          example: token-doubler
+      required: [name, slug]
+
     Preferences:
       type: object
       properties:
