@@ -31,6 +31,7 @@ func (e *RejectedError) Error() string {
 const (
 	batchSize  = 75
 	maxRetries = 5
+	userAgent  = "Tamiyo/1.0 (+https://github.com/Melrakkiie/Tamiyo)"
 )
 
 type Identifier struct {
@@ -388,7 +389,7 @@ func (c *Client) doRequest(ctx context.Context, body []byte) (*http.Response, er
 	}
 	req.Header.Set("Content-Type", "application/json")
 	req.Header.Set("Accept", "application/json")
-	req.Header.Set("User-Agent", "Tamiyo/1.0 (+https://github.com/Melrakkiie/Tamiyo)")
+	req.Header.Set("User-Agent", userAgent)
 
 	resp, err := c.httpClient.Do(req)
 	if err != nil {

@@ -49,7 +49,7 @@ func (c *Client) fetchSets(ctx context.Context, url string) (setsResponse, error
 		return setsResponse{}, fmt.Errorf("building scryfall request: %w", err)
 	}
 	req.Header.Set("Accept", "application/json")
-	req.Header.Set("User-Agent", "Tamiyo/1.0 (+https://github.com/Melrakkiie/Tamiyo)")
+	req.Header.Set("User-Agent", userAgent)
 
 	resp, err := c.httpClient.Do(req)
 	if err != nil {

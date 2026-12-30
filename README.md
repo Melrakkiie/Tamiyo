@@ -23,7 +23,9 @@ tamiyo/
 │   ├── bulk/             # bulk import/export routes (ManaBox, Moxfield)
 │   ├── deckinsights/     # deck legality, stats, combos + history routes
 │   ├── deckshare/        # public, read-only shared deck routes
-│   ├── scryfall/         # shared Scryfall API client (used by bulk and the printing refresher)
+│   ├── scryfall/         # shared Scryfall API client (used by bulk and the background refreshers)
+│   ├── effect/           # what a card does in play, from Scryfall Tagger's tags
+│   ├── refresh/          # the refresh and retry loop of the background refreshers
 │   ├── commanderspellbook/ # Commander Spellbook client (deck combos)
 │   ├── printing/         # background refresh of printings' names, mana values, type lines, legalities, power and toughness, game changer flags
 │   ├── follow/           # users following each other
@@ -129,11 +131,15 @@ The client IP used by the rate limits and the request logs is the socket address
 
 ## Locked storages
 
-A storage can be locked so decks stop drawing from it (a collection binder, a trade box), optionally keeping it open to a few decks. Its cards then no longer count as owned copies for the other decks' pending cards, and deck imports, duplications, finish and proxy switches and printing splits never put them in those decks. Nothing is blocked: a card can still be put in any deck explicitly. See [`doc/API.md`](./doc/API.md#storage).
+A storage can be locked so decks stop drawing from it (a collection binder, a trade box), optionally keeping it open to a few decks. Its cards then no longer count as owned copies for the other decks' pending cards, and deck imports, duplications, finish and proxy switches and printing splits never put them in those decks. `POST /deck/:id/owned-cards`, which tells which of a list of card names (up to 175) you own for a deck and which copy to add, leaves them out too. Nothing is blocked: a card can still be put in any deck explicitly. See [`doc/API.md`](./doc/API.md#storage).
 
 ## Prices
 
 Prices show by default, in euros: the `show_prices` preference turns them off and `price_currency` picks euros (Cardmarket) or US dollars (TCGplayer), both from Scryfall. `GET /cards/value`, each storage's `value` and the `value` of `GET /deck/:id/stats` sum the prices in both currencies, foil prices for foil cards, proxies left out; the client shows the one the user picked. Etched foils with only an etched dollar price count it as their foil dollar price. A card with no euro price counts its dollar price converted at the European Central Bank's rate, fetched every 6 hours (from the ECB, or from Frankfurter, which republishes the same rates, when the ECB cannot be reached) and exposed by `GET /exchange-rate`. Collection, storage and deck values use the prices kept in `tamiyo.printings` and refreshed daily, the same ones card lists show. See [`doc/API.md`](./doc/API.md#prices-and-values).
+
+## Card effects
+
+`GET /effects/:oracle_id` returns up to five things a card does in play ("Double les jetons"), with their French names. They come from the oracle tags of [Scryfall Tagger](https://tagger.scryfall.com), which a background job downloads from Scryfall's bulk data once a day, narrowed to the reviewed list in [`internal/effect/effects.json`](./internal/effect/effects.json) ([ADR 0016](./docs/adr/0016-effect-list-lives-in-the-api.md)). Each effect says which broader one it can widen to, and a card with no listed effect gets its raw Tagger tags, without those that are not about play. To rename, reprioritise or disable an effect or a raw tag, edit that file. See [`doc/API.md`](./doc/API.md#get-effectsoracle_id).
 
 ## API Documentation
 

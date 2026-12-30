@@ -673,6 +673,32 @@ Delete **every** card of the account at once, with the same clean-up as above (e
 
 **Errors:** `400` `confirm=true` is missing
 
+### `GET /effects/:oracle_id`
+
+What a card does in play, for the card with this Scryfall oracle id: at most five effects, the most telling first. They come from the [oracle tags](https://tagger.scryfall.com) of Scryfall Tagger, narrowed to a reviewed list that gives each one a French name and a priority. A card has its tags and every ancestor of theirs; an effect is left out when a narrower one of the card descends from it. The order is priority (main first), then number of cards with that tag or a descendant (fewest first), then slug. `slug` is the current Tagger slug, for a Scryfall `otag:` search.
+
+The tags are downloaded in the background once a day; a failed or empty download keeps the last ones and is retried after 15 minutes.
+
+`broader` is the effect this one can widen to: among its listed ancestors, the one with the fewest cards (then slug), `null` when it has none.
+
+A card with no listed effect gets its raw Tagger tags instead, and `raw` is `true`: its own direct tags (not their ancestors), fewest cards first, then slug, five at most, with Tagger's English label as `name` and `broader` always `null`.
+
+Tags that are not about play (card names, errata, printed cycles, in-jokes) never come out. They are the `excluded_tags` of [`effects.json`](../internal/effect/effects.json), which also disables a listed effect or a raw tag.
+
+**Response `200 OK`**
+```json
+{
+  "raw": false,
+  "effects": [
+    { "name": "Double les jetons", "slug": "token-doubler", "broader": null }
+  ]
+}
+```
+
+An unknown card, or one whose tags are all left out, gives `{ "raw": false, "effects": [] }`.
+
+**Errors:** `400` `oracle_id` is not a UUID, `503` the tags have never been downloaded yet (`{"error": "effects are not available yet"}`)
+
 ---
 
 ## Storage
@@ -1246,6 +1272,28 @@ Remove a card from a deck. **Idempotent** — always returns success, whether or
 **Response `204 No Content`**
 
 **Errors:** `400` invalid `id` or `card_id` · `500` unexpected server/database error
+
+---
+
+### `POST /deck/:id/owned-cards`
+
+Which of these cards you own, and which copy to add to this deck (one of yours). Changes nothing.
+
+**Body** — 1 to 175 card names:
+```json
+{ "names": ["Sol Ring", "Fire // Ice", "Opt"] }
+```
+
+**Response `200 OK`**
+```json
+{ "cards": [{ "name": "Sol Ring", "card_id": 12 }, { "name": "Fire // Ice", "card_id": null }] }
+```
+
+Only owned names are listed, as sent and in the order sent, a repeated name once. Names match in any printing or finish, ignoring case and extra spaces, ` / ` and ` // ` alike, on the full name or the front face's. Copies in a [storage locked](#storage) against this deck don't count.
+
+`card_id` is the copy to give to [`PUT /deck/:id/cards/:card_id`](#put-deckidcardscard_id), picked as a deck import does: a copy in no deck first, otherwise one in another deck (it stays in that deck too), non-foil first, then the oldest; proxies count. It is `null` when every copy is already in this deck, on any board.
+
+**Errors:** `400` invalid `id`, empty or over 175 names · `404` deck not found · `500` unexpected server/database error
 
 ---
 
@@ -1929,6 +1977,7 @@ All error responses share the same shape:
 | `429 Too Many Requests` | Rate limit exceeded on an auth route (sign-in or email-link budget, see [rate limiting](#rate-limiting)). |
 | `500 Internal Server Error` | Unexpected failure (database unreachable, etc). |
 | `502 Bad Gateway` | A bulk import (see [Bulk Import](#bulk-import)) couldn't reach or parse a response from the Scryfall API. Body: `{"error": "could not resolve cards against scryfall"}`. |
+| `503 Service Unavailable` | Card effects have not been downloaded yet ([`GET /effects/:oracle_id`](#get-effectsoracle_id)). |
 
 ### Validation rules summary
 
