@@ -7,6 +7,7 @@ import (
 
 	"go.uber.org/zap"
 
+	"Melrakkiie/Tamiyo/internal/refresh"
 	"Melrakkiie/Tamiyo/internal/scryfall"
 )
 
@@ -106,22 +107,5 @@ func index(file []scryfall.OracleTag) ([]Tag, []Tagging) {
 }
 
 func (r *Refresher) Run(ctx context.Context) {
-	timer := time.NewTimer(0)
-	defer timer.Stop()
-	for {
-		select {
-		case <-ctx.Done():
-			return
-		case <-timer.C:
-		}
-		delay := r.refreshInterval
-		if err := r.Refresh(ctx); err != nil {
-			if ctx.Err() != nil {
-				return
-			}
-			r.logger.Warn("refreshing card effects failed", zap.Error(err), zap.Duration("retry_in", r.retryInterval))
-			delay = r.retryInterval
-		}
-		timer.Reset(delay)
-	}
+	refresh.Run(ctx, r.Refresh, r.refreshInterval, r.retryInterval, r.logger, "refreshing card effects failed")
 }

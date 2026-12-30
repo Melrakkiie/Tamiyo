@@ -25,6 +25,7 @@ tamiyo/
 │   ├── deckshare/        # public, read-only shared deck routes
 │   ├── scryfall/         # shared Scryfall API client (used by bulk and the background refreshers)
 │   ├── effect/           # what a card does in play, from Scryfall Tagger's tags
+│   ├── refresh/          # the refresh and retry loop of the background refreshers
 │   ├── commanderspellbook/ # Commander Spellbook client (deck combos)
 │   ├── printing/         # background refresh of printings' names, mana values, type lines, legalities, power and toughness, game changer flags
 │   ├── follow/           # users following each other

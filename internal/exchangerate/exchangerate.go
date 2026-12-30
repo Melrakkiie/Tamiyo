@@ -6,6 +6,8 @@ import (
 	"time"
 
 	"go.uber.org/zap"
+
+	"Melrakkiie/Tamiyo/internal/refresh"
 )
 
 const (
@@ -87,22 +89,5 @@ func (r *Refresher) Refresh(ctx context.Context) error {
 }
 
 func (r *Refresher) Run(ctx context.Context) {
-	timer := time.NewTimer(0)
-	defer timer.Stop()
-	for {
-		select {
-		case <-ctx.Done():
-			return
-		case <-timer.C:
-		}
-		delay := r.refreshInterval
-		if err := r.Refresh(ctx); err != nil {
-			if ctx.Err() != nil {
-				return
-			}
-			r.logger.Warn("refreshing exchange rates failed", zap.Error(err), zap.Duration("retry_in", r.retryInterval))
-			delay = r.retryInterval
-		}
-		timer.Reset(delay)
-	}
+	refresh.Run(ctx, r.Refresh, r.refreshInterval, r.retryInterval, r.logger, "refreshing exchange rates failed")
 }
