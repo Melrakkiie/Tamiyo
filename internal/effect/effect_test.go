@@ -20,14 +20,18 @@ func (f fakeTags) CardTags(_ context.Context, oracleID string) ([]Tag, error) {
 
 func (f fakeTags) Loaded(context.Context) (bool, error) { return f.loaded, nil }
 
-var testList = map[string]Listed{
-	"tokens":   {Name: "Synergie jetons", Main: true},
-	"doubler":  {Name: "Double les jetons", Main: true},
-	"counters": {Name: "Double les marqueurs", Main: true},
-	"replace":  {Name: "Remplace", Main: false},
+var testList = List{
+	Effects: map[string]Listed{
+		"tokens":   {Name: "Synergie jetons", Main: true},
+		"doubler":  {Name: "Double les jetons", Main: true},
+		"counters": {Name: "Double les marqueurs", Main: true},
+		"replace":  {Name: "Remplace", Main: false},
+	},
+	// true also leaves out the descendants
+	Excluded: map[string]bool{"cycle": true, "errata": false, "counters-off": false},
 }
 
-func cardOf(t *testing.T, list map[string]Listed, tags ...Tag) Card {
+func cardOf(t *testing.T, list List, tags ...Tag) Card {
 	t.Helper()
 	service := NewService(fakeTags{loaded: true, cards: map[string][]Tag{"card": tags}}, list)
 	card, err := service.ForCard(context.Background(), "card")
@@ -35,9 +39,37 @@ func cardOf(t *testing.T, list map[string]Listed, tags ...Tag) Card {
 	return card
 }
 
-func effectsOf(t *testing.T, list map[string]Listed, tags ...Tag) []Effect {
+func effectsOf(t *testing.T, list List, tags ...Tag) []Effect {
 	t.Helper()
 	return cardOf(t, list, tags...).Effects
+}
+
+func TestService_ExcludedTagsNeverComeOutRaw(t *testing.T) {
+	effects := effectsOf(t, testList,
+		Tag{ID: "errata", Slug: "type-errata", Direct: true},
+		Tag{ID: "new-cycle", Slug: "cycle-of-next-set", Direct: true, ParentIDs: []string{"cycle"}},
+		Tag{ID: "under-errata", Slug: "kept", Direct: true, ParentIDs: []string{"errata"}},
+	)
+
+	assert.Equal(t, []string{"kept"}, slugs(effects))
+}
+
+func TestService_AListedEffectCanBeExcluded(t *testing.T) {
+	list := List{Effects: testList.Effects, Excluded: map[string]bool{"tokens": false}}
+	effects := effectsOf(t, list,
+		Tag{ID: "tokens", Slug: "synergy-token", Direct: true},
+		Tag{ID: "doubler", Slug: "token-doubler", Direct: true, ParentIDs: []string{"tokens"}},
+	)
+
+	assert.Equal(t, []Effect{{Name: "Double les jetons", Slug: "token-doubler"}}, effects)
+
+	assert.Empty(t, effectsOf(t, list, Tag{ID: "tokens", Slug: "synergy-token", Direct: true}))
+}
+
+func TestService_ACardWithOnlyExcludedTagsHasNoEffect(t *testing.T) {
+	card := cardOf(t, testList, Tag{ID: "errata", Slug: "type-errata", Direct: true})
+
+	assert.Equal(t, Card{Effects: []Effect{}}, card)
 }
 
 func TestService_NoListedEffectGivesTheCardsOwnTags(t *testing.T) {
@@ -97,7 +129,7 @@ func TestService_AtMostFiveEffectsNoneDroppedForBeingRare(t *testing.T) {
 		tags = append(tags, Tag{ID: id, Slug: id, CardCount: 1 + i*100})
 	}
 
-	assert.Equal(t, []string{"a", "b", "c", "d", "e"}, slugs(effectsOf(t, list, tags...)))
+	assert.Equal(t, []string{"a", "b", "c", "d", "e"}, slugs(effectsOf(t, List{Effects: list}, tags...)))
 }
 
 func TestService_ACycleDoesNotHang(t *testing.T) {
@@ -148,8 +180,11 @@ func TestService_NothingLoadedYetIsAnError(t *testing.T) {
 func TestEmbeddedList(t *testing.T) {
 	list := ReviewedList()
 
-	assert.Len(t, list, 600)
-	assert.Equal(t, Listed{Name: "Double les jetons", Main: true}, list["555bae1d-4eeb-4310-9ed5-cf66378f264f"])
+	assert.Len(t, list.Effects, 600)
+	assert.Equal(t, Listed{Name: "Double les jetons", Main: true}, list.Effects["555bae1d-4eeb-4310-9ed5-cf66378f264f"])
+	// a printed cycle and its whole family, and one card name tag
+	assert.True(t, list.Excluded["1adda1a4-e23d-4212-a4da-58303a20e00c"])
+	assert.Contains(t, list.Excluded, "001b5d5f-2ce6-4377-9f51-a8dfd91835ae")
 }
 
 func slugs(effects []Effect) []string {

@@ -52,10 +52,10 @@ type tagReader interface {
 
 type Service struct {
 	tags tagReader
-	list map[string]Listed
+	list List
 }
 
-func NewService(tags tagReader, list map[string]Listed) *Service {
+func NewService(tags tagReader, list List) *Service {
 	return &Service{tags: tags, list: list}
 }
 
@@ -82,7 +82,7 @@ func (s *Service) ForCard(ctx context.Context, oracleID string) (Card, error) {
 	candidates := map[string]Tag{}
 	hidden := map[string]bool{}
 	for _, t := range tags {
-		if _, listed := s.list[t.ID]; listed {
+		if _, listed := s.list.Effects[t.ID]; listed && !s.excluded(t.ID, parents) {
 			candidates[t.ID] = t
 			for id := range ancestors(t.ID, parents) {
 				hidden[id] = true
@@ -91,7 +91,7 @@ func (s *Service) ForCard(ctx context.Context, oracleID string) (Card, error) {
 	}
 
 	if len(candidates) == 0 {
-		return rawTags(tags), nil
+		return s.rawTags(tags, parents), nil
 	}
 
 	var kept []Tag
@@ -101,7 +101,7 @@ func (s *Service) ForCard(ctx context.Context, oracleID string) (Card, error) {
 		}
 	}
 	slices.SortFunc(kept, func(a, b Tag) int {
-		if am, bm := s.list[a.ID].Main, s.list[b.ID].Main; am != bm {
+		if am, bm := s.list.Effects[a.ID].Main, s.list.Effects[b.ID].Main; am != bm {
 			if am {
 				return -1
 			}
@@ -112,7 +112,7 @@ func (s *Service) ForCard(ctx context.Context, oracleID string) (Card, error) {
 
 	effects := make([]Effect, 0, maxEffects)
 	for _, t := range kept[:min(len(kept), maxEffects)] {
-		effect := Effect{Name: s.list[t.ID].Name, Slug: t.Slug}
+		effect := Effect{Name: s.list.Effects[t.ID].Name, Slug: t.Slug}
 		var wider []Tag
 		for id := range ancestors(t.ID, parents) {
 			if a, ok := candidates[id]; ok {
@@ -121,7 +121,7 @@ func (s *Service) ForCard(ctx context.Context, oracleID string) (Card, error) {
 		}
 		if len(wider) > 0 {
 			b := slices.MinFunc(wider, fewestCards)
-			effect.Broader = &Broader{Name: s.list[b.ID].Name, Slug: b.Slug}
+			effect.Broader = &Broader{Name: s.list.Effects[b.ID].Name, Slug: b.Slug}
 		}
 		effects = append(effects, effect)
 	}
@@ -130,10 +130,10 @@ func (s *Service) ForCard(ctx context.Context, oracleID string) (Card, error) {
 
 // rawTags keeps the card's own tags, the rarest first, so that a card with no
 // listed effect still has something to search for.
-func rawTags(tags []Tag) Card {
+func (s *Service) rawTags(tags []Tag, parents map[string][]string) Card {
 	var own []Tag
 	for _, t := range tags {
-		if t.Direct {
+		if t.Direct && !s.excluded(t.ID, parents) {
 			own = append(own, t)
 		}
 	}
@@ -144,6 +144,20 @@ func rawTags(tags []Tag) Card {
 		effects = append(effects, Effect{Name: t.Label, Slug: t.Slug})
 	}
 	return Card{Raw: len(effects) > 0, Effects: effects}
+}
+
+// excluded tells whether the list leaves the tag out, by itself or through an
+// ancestor whose whole family is left out.
+func (s *Service) excluded(id string, parents map[string][]string) bool {
+	if _, ok := s.list.Excluded[id]; ok {
+		return true
+	}
+	for a := range ancestors(id, parents) {
+		if s.list.Excluded[a] {
+			return true
+		}
+	}
+	return false
 }
 
 func fewestCards(a, b Tag) int {
