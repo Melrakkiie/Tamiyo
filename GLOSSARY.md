@@ -76,6 +76,16 @@ _Avoid_: Public deck (for an unlisted one), foreign deck
 A token that a card of a deck's main board mentions, as listed by Scryfall; the printings of one token count as one. Mentioning is not creating: a card that only sacrifices Treasures lists the Treasure token. Shown as "Jeton" in the interface.
 _Avoid_: Generated token, pawn, marker
 
+### Similar cards
+
+**Effect**:
+Something a card does in play, such as doubling tokens or destroying a creature, as catalogued by the Scryfall Tagger community. A card can have several; an effect can be a narrower form of another. Not chosen by the user, unlike a deck's tags. Shown as "Effet" in the interface.
+_Avoid_: Tag, role, ability, theme
+
+**Similar card**:
+For a card of a deck, another card that has every effect the user selected among that card's own, legal in the deck's format and playable with its commander when it has one. Shown as "Carte similaire" in the interface.
+_Avoid_: Replacement, alternative, recommendation
+
 ### Deck statistics
 
 **Total mana value**:
