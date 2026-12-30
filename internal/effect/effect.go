@@ -25,6 +25,13 @@ type Tag struct {
 type Effect struct {
 	Name string
 	Slug string
+	// Broader is the effect this one can widen to, nil when there is none.
+	Broader *Broader
+}
+
+type Broader struct {
+	Name string
+	Slug string
 }
 
 type tagReader interface {
@@ -63,18 +70,20 @@ func (s *Service) ForCard(ctx context.Context, oracleID string) ([]Effect, error
 	for _, t := range tags {
 		parents[t.ID] = t.ParentIDs
 	}
-	broader := map[string]bool{}
+	candidates := map[string]Tag{}
+	hidden := map[string]bool{}
 	for _, t := range tags {
 		if _, listed := s.list[t.ID]; listed {
+			candidates[t.ID] = t
 			for id := range ancestors(t.ID, parents) {
-				broader[id] = true
+				hidden[id] = true
 			}
 		}
 	}
 
 	var kept []Tag
-	for _, t := range tags {
-		if _, listed := s.list[t.ID]; listed && !broader[t.ID] {
+	for _, t := range candidates {
+		if !hidden[t.ID] {
 			kept = append(kept, t)
 		}
 	}
@@ -85,14 +94,29 @@ func (s *Service) ForCard(ctx context.Context, oracleID string) ([]Effect, error
 			}
 			return 1
 		}
-		return cmp.Or(cmp.Compare(a.CardCount, b.CardCount), cmp.Compare(a.Slug, b.Slug))
+		return fewestCards(a, b)
 	})
 
 	effects := make([]Effect, 0, maxEffects)
 	for _, t := range kept[:min(len(kept), maxEffects)] {
-		effects = append(effects, Effect{Name: s.list[t.ID].Name, Slug: t.Slug})
+		effect := Effect{Name: s.list[t.ID].Name, Slug: t.Slug}
+		var wider []Tag
+		for id := range ancestors(t.ID, parents) {
+			if a, ok := candidates[id]; ok {
+				wider = append(wider, a)
+			}
+		}
+		if len(wider) > 0 {
+			b := slices.MinFunc(wider, fewestCards)
+			effect.Broader = &Broader{Name: s.list[b.ID].Name, Slug: b.Slug}
+		}
+		effects = append(effects, effect)
 	}
 	return effects, nil
+}
+
+func fewestCards(a, b Tag) int {
+	return cmp.Or(cmp.Compare(a.CardCount, b.CardCount), cmp.Compare(a.Slug, b.Slug))
 }
 
 // ancestors walks every parent once, so a cycle in Tagger's data ends. A tag

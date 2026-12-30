@@ -28,8 +28,11 @@ func TestHandler(t *testing.T) {
 		status  int
 		body    string
 	}{
-		"effects": {fakeForCard{effects: []Effect{{Name: "Double les jetons", Slug: "token-doubler"}}}, id,
-			http.StatusOK, `{"effects":[{"name":"Double les jetons","slug":"token-doubler"}]}`},
+		"effects": {fakeForCard{effects: []Effect{
+			{Name: "Double les jetons", Slug: "token-doubler", Broader: &Broader{Name: "Synergie jetons", Slug: "synergy-token"}},
+			{Name: "Remplace", Slug: "replacement"},
+		}}, id,
+			http.StatusOK, `{"effects":[{"name":"Double les jetons","slug":"token-doubler","broader":{"name":"Synergie jetons","slug":"synergy-token"}},{"name":"Remplace","slug":"replacement","broader":null}]}`},
 		"none":       {fakeForCard{effects: []Effect{}}, id, http.StatusOK, `{"effects":[]}`},
 		"not loaded": {fakeForCard{err: ErrNotLoaded}, id, http.StatusServiceUnavailable, `{"error":"effects are not available yet"}`},
 		"bad id":     {fakeForCard{}, "/effects/nope", http.StatusBadRequest, `{"error":"invalid oracle id"}`},

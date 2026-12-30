@@ -30,6 +30,12 @@ func (h *Handler) RegisterRoutes(router gin.IRoutes) {
 }
 
 type effectResponse struct {
+	Name    string           `json:"name"`
+	Slug    string           `json:"slug"`
+	Broader *broaderResponse `json:"broader"`
+}
+
+type broaderResponse struct {
 	Name string `json:"name"`
 	Slug string `json:"slug"`
 }
@@ -51,7 +57,7 @@ func (h *Handler) get(ctx *gin.Context) {
 	}
 	body := response{Effects: make([]effectResponse, len(effects))}
 	for i, e := range effects {
-		body.Effects[i] = effectResponse(e)
+		body.Effects[i] = effectResponse{Name: e.Name, Slug: e.Slug, Broader: (*broaderResponse)(e.Broader)}
 	}
 	ctx.JSON(http.StatusOK, body)
 }

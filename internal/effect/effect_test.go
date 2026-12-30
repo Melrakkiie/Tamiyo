@@ -42,7 +42,7 @@ func TestService_AnAncestorOfAnotherEffectIsHidden(t *testing.T) {
 		Tag{ID: "tokens", Slug: "synergy-token", CardCount: 900},
 	)
 
-	assert.Equal(t, []Effect{{Name: "Double les jetons", Slug: "token-doubler"}}, effects)
+	assert.Equal(t, []string{"token-doubler"}, slugs(effects))
 }
 
 func TestService_MainComesBeforeSecondaryThenFewestCards(t *testing.T) {
@@ -75,6 +75,28 @@ func TestService_ACycleDoesNotHang(t *testing.T) {
 	)
 
 	assert.Equal(t, []string{"token-doubler"}, slugs(effects))
+}
+
+func TestService_BroaderIsTheListedAncestorWithFewestCards(t *testing.T) {
+	effects := effectsOf(t, testList,
+		Tag{ID: "doubler", Slug: "token-doubler", CardCount: 40, ParentIDs: []string{"tokens", "unlisted"}},
+		Tag{ID: "tokens", Slug: "synergy-token", CardCount: 900},
+		Tag{ID: "unlisted", Slug: "doubling", CardCount: 60, ParentIDs: []string{"counters"}},
+		Tag{ID: "counters", Slug: "counter-doubler", CardCount: 100},
+	)
+
+	assert.Equal(t, []Effect{
+		{Name: "Double les jetons", Slug: "token-doubler", Broader: &Broader{Name: "Double les marqueurs", Slug: "counter-doubler"}},
+	}, effects)
+}
+
+func TestService_NoListedAncestorNoBroader(t *testing.T) {
+	effects := effectsOf(t, testList,
+		Tag{ID: "doubler", Slug: "token-doubler", ParentIDs: []string{"unlisted"}},
+		Tag{ID: "unlisted", Slug: "doubling"},
+	)
+
+	assert.Equal(t, []Effect{{Name: "Double les jetons", Slug: "token-doubler"}}, effects)
 }
 
 func TestService_UnknownCardHasNoEffect(t *testing.T) {
