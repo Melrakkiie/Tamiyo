@@ -51,6 +51,16 @@ func (p *copyPicker) take(line PlacementLine) []int {
 	return p.pick(copies, line, false)
 }
 
+// peekName tells whether the name is owned and which copy take would hand out
+// for it, leaving that copy available.
+func (p *copyPicker) peekName(name string) (cardID *int, owned bool) {
+	for _, id := range p.take(PlacementLine{Printing: Printing{Name: name}, AnyPrinting: true, Quantity: 1}) {
+		p.used[id] = false
+		cardID = &id
+	}
+	return cardID, len(p.byName[CardNameKey(name)]) > 0
+}
+
 // takeInFinish hands out copies of the line's printing in exactly the line's
 // finish.
 func (p *copyPicker) takeInFinish(line PlacementLine) []int {

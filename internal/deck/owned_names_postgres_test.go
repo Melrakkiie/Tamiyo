@@ -55,6 +55,16 @@ func TestFindOwnedNames_GivesNoCopyWhenEveryCopyIsAlreadyInTheDeck(t *testing.T)
 	assert.Equal(t, []OwnedName{{Name: bolt.name}}, f.ownedNames(t, bolt.name))
 }
 
+func TestFindOwnedNames_AnswersEachNameOfTheSameCopyOnItsOwn(t *testing.T) {
+	f := newContentFixture(t)
+	splitCopy := f.collectionCopy(t, collectionCopy{printing: fireIceUK})
+
+	assert.Equal(t, []OwnedName{
+		{Name: "Fire", CardID: &splitCopy},
+		{Name: "Fire // Ice", CardID: &splitCopy},
+	}, f.ownedNames(t, "Fire", "Fire // Ice"))
+}
+
 func TestFindOwnedNames_LeavesOutCopiesLockedAgainstTheDeck(t *testing.T) {
 	f := newContentFixture(t)
 	f.collectionCopy(t, collectionCopy{printing: bolt, storageID: f.storage(t, "Trades", true, otherDeckID)})
