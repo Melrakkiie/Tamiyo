@@ -986,8 +986,10 @@ paths:
         oracle tags of Scryfall Tagger narrowed to a reviewed list. A card has
         its tags and every ancestor of theirs; an effect is left out when a
         narrower one of the card descends from it. The order is priority, then
-        number of cards (fewest first), then slug. The tags are downloaded in
-        the background once a day.
+        number of cards (fewest first), then slug. A card with no listed effect
+        gets its own raw tags instead (raw is true), fewest cards first. Tags
+        that are not about play never come out. The tags are downloaded in the
+        background once a day.
       parameters:
         - name: oracle_id
           in: path
@@ -999,8 +1001,8 @@ paths:
       responses:
         "200":
           description: >
-            The effects, empty for an unknown card or one with no listed
-            effect.
+            The effects, empty for an unknown card or one whose tags are all
+            left out.
           content:
             application/json:
               schema:
@@ -4475,25 +4477,43 @@ components:
     CardEffects:
       type: object
       properties:
+        raw:
+          type: boolean
+          description: >
+            True when the card has no listed effect and these are its raw
+            Tagger tags.
         effects:
           type: array
           maxItems: 5
           items:
             $ref: "#/components/schemas/CardEffect"
-      required: [effects]
+      required: [raw, effects]
 
     CardEffect:
       type: object
       properties:
         name:
           type: string
-          description: The effect's French name.
+          description: >
+            The effect's French name, or Tagger's English label for a raw tag.
           example: Double les jetons
         slug:
           type: string
           description: Its current Tagger slug, for a Scryfall otag search.
           example: token-doubler
-      required: [name, slug]
+        broader:
+          type: object
+          nullable: true
+          description: >
+            The effect this one can widen to, the listed ancestor with the
+            fewest cards; null when there is none, and for raw tags.
+          properties:
+            name:
+              type: string
+            slug:
+              type: string
+          required: [name, slug]
+      required: [name, slug, broader]
 
     Preferences:
       type: object

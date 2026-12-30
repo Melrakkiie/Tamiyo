@@ -138,7 +138,7 @@ Prices show by default, in euros: the `show_prices` preference turns them off an
 
 ## Card effects
 
-`GET /effects/:oracle_id` returns up to five things a card does in play ("Double les jetons"), with their French names. They come from the oracle tags of [Scryfall Tagger](https://tagger.scryfall.com), which a background job downloads from Scryfall's bulk data once a day, narrowed to the reviewed list in [`internal/effect/effects.json`](./internal/effect/effects.json) ([ADR 0016](./docs/adr/0016-effect-list-lives-in-the-api.md)). To rename, reprioritise or disable an effect, edit that file. See [`doc/API.md`](./doc/API.md#get-effectsoracle_id).
+`GET /effects/:oracle_id` returns up to five things a card does in play ("Double les jetons"), with their French names. They come from the oracle tags of [Scryfall Tagger](https://tagger.scryfall.com), which a background job downloads from Scryfall's bulk data once a day, narrowed to the reviewed list in [`internal/effect/effects.json`](./internal/effect/effects.json) ([ADR 0016](./docs/adr/0016-effect-list-lives-in-the-api.md)). Each effect says which broader one it can widen to, and a card with no listed effect gets its raw Tagger tags, without those that are not about play. To rename, reprioritise or disable an effect or a raw tag, edit that file. See [`doc/API.md`](./doc/API.md#get-effectsoracle_id).
 
 ## API Documentation
 

@@ -4201,7 +4201,7 @@
    "theme": "Tribus"
   }
  ],
- "not_about_play_draft": [
+ "excluded_tags": [
   {
    "id": "001b5d5f-2ce6-4377-9f51-a8dfd91835ae",
    "slug": "cycle-cmr-artifact-partner"
@@ -4269,10 +4269,6 @@
   {
    "id": "02bdcfc0-fc48-4246-b6cf-d7a08239f521",
    "slug": "cycle-msh-hybrid"
-  },
-  {
-   "id": "03010d16-be99-42b4-b310-9d4683213cb8",
-   "slug": "ante-matters"
   },
   {
    "id": "0318b1c5-b489-459d-b46c-1eb67eaa0b39",
@@ -4351,16 +4347,16 @@
    "slug": "cycle-ala-esper-capsule"
   },
   {
+   "id": "05624436-1c03-4bec-bb46-ec16fa4c2234",
+   "slug": "planeswalker-deck-face-card"
+  },
+  {
    "id": "0581d549-8956-4a3e-8740-9ed982490d17",
    "slug": "cycle-soc-two-color-prepare"
   },
   {
    "id": "058495a2-2082-47d4-999b-6695fa0d8de4",
    "slug": "cycle-m20-color-artifact"
-  },
-  {
-   "id": "05b067e7-cfb3-4c6d-aec3-232f71c2566f",
-   "slug": "gains-devoid"
   },
   {
    "id": "05b9dd68-6ff5-4b23-b357-b5622eddd298",
@@ -4491,6 +4487,10 @@
    "slug": "cycle-ori-c-spell-mastery"
   },
   {
+   "id": "09f131ae-a4fd-4036-9d73-6200f91772d2",
+   "slug": "vanity-card"
+  },
+  {
    "id": "09f3fcfd-3164-4ab1-8f11-1fcb0b5d52d6",
    "slug": "cycle-tor-disorder-enchantment"
   },
@@ -4535,10 +4535,6 @@
    "slug": "cycle-ala-jund-scavenger"
   },
   {
-   "id": "0b2eb55c-09e8-42eb-995f-9427a04da991",
-   "slug": "gatefall"
-  },
-  {
    "id": "0b3e4b3c-2473-4dae-bc17-cbce96604d1b",
    "slug": "cycle-stx-c-hybrid-spell"
   },
@@ -4561,10 +4557,6 @@
   {
    "id": "0ba029ab-166f-48a9-a909-b1589761cb32",
    "slug": "cycle-leg-anti-landwalk-enchant"
-  },
-  {
-   "id": "0bb1e7a0-49e5-4d9b-9ce1-1285a917efe6",
-   "slug": "deprecated-wall-restriction"
   },
   {
    "id": "0be11918-28f7-4fd4-acf8-9f4ad99619cf",
@@ -4655,20 +4647,8 @@
    "slug": "cycle-ths-draft-signpost"
   },
   {
-   "id": "0e056792-4434-40a4-bed5-b55eac93d03a",
-   "slug": "old-damage-deathtouch"
-  },
-  {
-   "id": "0e15c684-98d8-4445-bd6e-6fc92fac407c",
-   "slug": "deprecated-legend-restriction"
-  },
-  {
    "id": "0e17c426-55ec-42a0-847b-c3457eb69122",
    "slug": "cycle-yotj-collector"
-  },
-  {
-   "id": "0e1c9b50-a170-41ea-a247-332013296c74",
-   "slug": "color-change-self"
   },
   {
    "id": "0e2b3ed4-8372-441a-96a6-2f175e02d59f",
@@ -4803,6 +4783,10 @@
    "slug": "creature-type-name"
   },
   {
+   "id": "12588acd-f297-4b17-9b1a-912091027423",
+   "slug": "fulfilled-futureshift"
+  },
+  {
    "id": "128f7c50-6c8c-4e66-8488-be5d17921e9d",
    "slug": "cycle-usg-embrace"
   },
@@ -4907,10 +4891,6 @@
    "slug": "cycle-spm-saga"
   },
   {
-   "id": "1634a712-14c9-466a-bfcd-d1f6efb5e777",
-   "slug": "mountainfall"
-  },
-  {
    "id": "1653556d-d404-4bd0-a4d3-161434c136d0",
    "slug": "cycle-tmt-team-up"
   },
@@ -4925,10 +4905,6 @@
   {
    "id": "169b6fdb-b2f8-4fc2-abf7-6d6f89286023",
    "slug": "cycle-block-shm-u-h-3-drop"
-  },
-  {
-   "id": "16a17045-ea7b-4712-ae3b-401ae73fddd0",
-   "slug": "converge"
   },
   {
    "id": "16bf2c8f-8993-47a7-9703-d2ee89ac1610",
@@ -4963,6 +4939,14 @@
    "slug": "cycle-2xm-draft-signpost"
   },
   {
+   "id": "1793f1ca-5551-4a85-89b5-fb39774dd22d",
+   "slug": "40k-model"
+  },
+  {
+   "id": "182476ec-3676-4fa1-8bb7-d5b0cdcff862",
+   "slug": "land-kavu"
+  },
+  {
    "id": "1829f84d-bb53-4acd-996a-043945b4bce3",
    "slug": "cycle-lrw-lorwyn-five"
   },
@@ -4972,11 +4956,16 @@
   },
   {
    "id": "18871a0d-8f9d-43de-baac-9a21301ec5c5",
-   "slug": "alt-commander"
+   "slug": "alt-commander",
+   "descendants": true
   },
   {
    "id": "18a32852-bb5e-4e90-a6ec-ed296d983d6f",
    "slug": "cycle-tmp-pain-tapland"
+  },
+  {
+   "id": "18b309fe-2adf-4399-bb51-84def5995739",
+   "slug": "legends-retold"
   },
   {
    "id": "18ec9d46-3f69-47a6-bbda-fda75b468a91",
@@ -5011,6 +5000,10 @@
    "slug": "cycle-ktk-reveal-morpher"
   },
   {
+   "id": "19c2cca2-63e1-4356-9db0-d50609101481",
+   "slug": "eternalize-token"
+  },
+  {
    "id": "19de16cd-b584-4ba9-98bb-8b7ad025d852",
    "slug": "cycle-m19-precon-pw-enhanced"
   },
@@ -5021,6 +5014,10 @@
   {
    "id": "1a06d681-adc5-4086-9b59-ea2c366483d7",
    "slug": "cycle-mrd-golem"
+  },
+  {
+   "id": "1a13d845-6fc3-4c90-b6b8-3d1f090bf250",
+   "slug": "sneaky-self-trigger"
   },
   {
    "id": "1a27a739-add2-4a5d-8578-1dff84950c2d",
@@ -5047,6 +5044,10 @@
    "slug": "cycle-thb-nyxborn"
   },
   {
+   "id": "1ac18133-4f7b-41ef-ac84-d367059757a7",
+   "slug": "has-identical-token"
+  },
+  {
    "id": "1ad010d7-ecf7-41d2-a4a2-3cb8834a284f",
    "slug": "cycle-pcy-avatar"
   },
@@ -5060,7 +5061,12 @@
   },
   {
    "id": "1adda1a4-e23d-4212-a4da-58303a20e00c",
-   "slug": "cycle"
+   "slug": "cycle",
+   "descendants": true
+  },
+  {
+   "id": "1b0c6de6-3ca0-4af3-8f92-c84b9db069c7",
+   "slug": "breaks-ktk-morph-rule"
   },
   {
    "id": "1b16d6a8-441d-40c7-b43d-46ab91c2cce3",
@@ -5135,8 +5141,20 @@
    "slug": "phoenix-with-set-s-mechanic"
   },
   {
+   "id": "1cb782a5-b41d-46f0-a809-bd8080cff635",
+   "slug": "card-game-reference"
+  },
+  {
+   "id": "1cd082ae-201e-4720-b825-b7a84b865c0d",
+   "slug": "pile-card"
+  },
+  {
    "id": "1ce0f1bb-5d2d-4637-bfbd-d4b8ed96d2fb",
    "slug": "cycle-tor-threshold-etb"
+  },
+  {
+   "id": "1ce9f29a-cda0-4744-b373-d50aaff05679",
+   "slug": "rules-nightmare"
   },
   {
    "id": "1cf017f3-d05f-4525-befe-5e6cfc5ef9e1",
@@ -5184,7 +5202,8 @@
   },
   {
    "id": "1f17b570-e7c3-44d7-a215-04eaa50d7110",
-   "slug": "face-commander"
+   "slug": "face-commander",
+   "descendants": true
   },
   {
    "id": "1f31fe7c-1f29-4cf9-8294-daadd998be74",
@@ -5227,6 +5246,10 @@
    "slug": "cycle-dmu-dual-land"
   },
   {
+   "id": "2117ae16-a809-48aa-ab7c-5294b6fa4403",
+   "slug": "digital-to-paper"
+  },
+  {
    "id": "21bfb634-0b45-4768-b4ba-c44f448307fa",
    "slug": "cycle-usg-rune-protection"
   },
@@ -5253,6 +5276,11 @@
   {
    "id": "2243e4f7-674a-42f0-b93f-98693b6ff913",
    "slug": "cycle-otj-join-up"
+  },
+  {
+   "id": "22728b1f-f880-44d6-a6ef-66f2784c22ed",
+   "slug": "helper-card",
+   "descendants": true
   },
   {
    "id": "229c1e32-3b37-451a-9ad3-95c26085ca78",
@@ -5289,6 +5317,10 @@
   {
    "id": "23b72abc-5359-47c8-9a24-9f39d5d6d810",
    "slug": "cycle-inv-mutation"
+  },
+  {
+   "id": "23d9aa9d-e895-475e-a756-8ede44b7ce61",
+   "slug": "token-errata"
   },
   {
    "id": "24036536-67f9-47a2-a2da-2cb2cfc89a37",
@@ -5343,6 +5375,10 @@
    "slug": "cycle-mkm-r-2c-noncreature"
   },
   {
+   "id": "26bf5fc7-7518-4551-ab52-af0bc82569f4",
+   "slug": "notorious-templating"
+  },
+  {
    "id": "26c0bbb2-a034-47e6-a391-859e62b784a5",
    "slug": "cycle-unf-c-blank"
   },
@@ -5365,10 +5401,6 @@
   {
    "id": "2787774b-1051-4d0b-acd2-fff1bd665100",
    "slug": "cycle-csp-martyr"
-  },
-  {
-   "id": "27c4dd2b-212b-4134-9283-61cfc6752c65",
-   "slug": "unique-protection"
   },
   {
    "id": "27d6897c-2450-43f6-aa18-d3796c75ad82",
@@ -5407,6 +5439,10 @@
    "slug": "cycle-znr-boltland"
   },
   {
+   "id": "28b1da46-7f1e-4d07-b2e9-029845d1865a",
+   "slug": "infernal-spawn-family"
+  },
+  {
    "id": "28d7ce4e-bff1-48de-ae0d-45c7ccf512b7",
    "slug": "type-errata-specific-ape"
   },
@@ -5425,6 +5461,10 @@
   {
    "id": "29bb1a1f-285e-423a-b0c9-e43194b4e933",
    "slug": "cycle-vow-enemy-cleave"
+  },
+  {
+   "id": "29bddb46-94da-4621-9107-0eaa1ac71b8c",
+   "slug": "keyword-errata-flash"
   },
   {
    "id": "29eaa97f-5995-4672-8612-cfe1e1d16601",
@@ -5449,10 +5489,6 @@
   {
    "id": "2a63a798-0a31-4330-996c-5db2b2fedee6",
    "slug": "cycle-snc-color-hate"
-  },
-  {
-   "id": "2a747f8b-ab1a-428c-99dc-3ec9547b9f32",
-   "slug": "sunburst"
   },
   {
    "id": "2a766a13-846d-4d7e-b064-43df939758ba",
@@ -5491,8 +5527,8 @@
    "slug": "cycle-clb-thriving-gate"
   },
   {
-   "id": "2ba57554-37ae-4303-9f5a-a389e9ee8ded",
-   "slug": "old-ward"
+   "id": "2bd5f2fe-ee4c-4a3c-a10c-bd4aab447216",
+   "slug": "mechanical-foreshadow"
   },
   {
    "id": "2c04a62a-956b-4a10-a6e0-b9af95364d30",
@@ -5583,10 +5619,6 @@
    "slug": "cycle-one-skullbomb"
   },
   {
-   "id": "2ff4b01d-2d96-437b-a758-1a1716e2d018",
-   "slug": "old-mana-burn-clause"
-  },
-  {
    "id": "302bfefa-43a5-4380-ab04-940f64b5a829",
    "slug": "cycle-tdm-siege"
   },
@@ -5656,7 +5688,8 @@
   },
   {
    "id": "32600fa3-0c49-439d-8ff0-900829cbfebc",
-   "slug": "unique-type-line"
+   "slug": "unique-type-line",
+   "descendants": true
   },
   {
    "id": "329ceb1a-47c8-4cdb-80b2-6097bf028344",
@@ -5677,6 +5710,10 @@
   {
    "id": "33516c7a-c6fa-4e0e-bad1-82609b7d070c",
    "slug": "cycle-da1-charm"
+  },
+  {
+   "id": "3364b22a-85b7-4dc0-a77a-a76def7d2426",
+   "slug": "punchcard"
   },
   {
    "id": "336ad029-b861-4340-9f89-b20465f10ba6",
@@ -5855,10 +5892,6 @@
    "slug": "cycle-tla-c-hybrid"
   },
   {
-   "id": "3956e366-f9d6-43bb-beb1-7403e9b4e3ad",
-   "slug": "deprecated-p-t-counter"
-  },
-  {
    "id": "396e1ff7-2a35-4e22-9b15-7f5963da4582",
    "slug": "cycle-j22-m-mono-legend"
   },
@@ -5869,6 +5902,10 @@
   {
    "id": "39f19f26-279f-46d0-8553-7bd6bafa18b9",
    "slug": "cycle-ncc-r-two-color-legend"
+  },
+  {
+   "id": "3a06935e-7d72-4338-ae16-b4d6882c6397",
+   "slug": "dnd-item"
   },
   {
    "id": "3a30c345-ebe2-4e82-af41-3f3c707e4a1e",
@@ -5889,6 +5926,10 @@
   {
    "id": "3a6571e7-ab26-4b11-be99-698c701720b8",
    "slug": "cycle-som-color-artifact"
+  },
+  {
+   "id": "3a7a9824-9f98-4dbf-b8e9-ddc57699323d",
+   "slug": "paper-compatible"
   },
   {
    "id": "3accba92-3869-496d-8161-6f3e686f208f",
@@ -5913,6 +5954,10 @@
   {
    "id": "3c90feec-5686-4894-8489-5d19052ecdc2",
    "slug": "cycle-msc-fantastic-four"
+  },
+  {
+   "id": "3c9d3596-2bac-41f3-a829-99ea0ee9231b",
+   "slug": "dnd-mechanic"
   },
   {
    "id": "3cbe16c2-b28d-46c4-8db3-4bebc065672d",
@@ -5975,16 +6020,16 @@
    "slug": "cycle-nph-souleater"
   },
   {
-   "id": "3fc69510-af27-4ce7-be3e-1593b7596aa5",
-   "slug": "old-banish-templating"
-  },
-  {
    "id": "3ff75c45-9f69-4f05-ba07-1ed5a5d21c69",
    "slug": "cycle-ths-major-god"
   },
   {
    "id": "40024341-549a-4dc1-84d5-181dbd9348e6",
    "slug": "cycle-tmt-donatello-vertical"
+  },
+  {
+   "id": "405cf235-37d9-4f6a-b857-7c5f4bf1e948",
+   "slug": "fun-ruling"
   },
   {
    "id": "40798529-0431-4569-8722-d9e75724ed3d",
@@ -6071,10 +6116,6 @@
    "slug": "cycle-mmq-depletion-land"
   },
   {
-   "id": "43739069-dad0-42a4-9e79-8e22a2b98815",
-   "slug": "unique-doubler"
-  },
-  {
    "id": "43924749-da1f-4736-8bce-472a1227bbc7",
    "slug": "cycle-thb-draft-signpost"
   },
@@ -6112,7 +6153,8 @@
   },
   {
    "id": "45ca71a0-f26d-4e50-b46e-48ce5a97d53c",
-   "slug": "deprecated-card-types"
+   "slug": "deprecated-card-types",
+   "descendants": true
   },
   {
    "id": "45f16531-2736-4718-9979-2f7639257a74",
@@ -6303,12 +6345,21 @@
    "slug": "cycle-dsk-thirteenland"
   },
   {
+   "id": "4bd006d7-5201-4470-9c39-2016e62982f2",
+   "slug": "four-plus-creature-types"
+  },
+  {
    "id": "4be721e4-0cbe-4a05-9a93-4de237aaaecb",
    "slug": "cycle-lrw-command"
   },
   {
    "id": "4bf92e23-b7fb-42db-8caf-8cb4b1117de0",
    "slug": "cycle-block-rav-mnn"
+  },
+  {
+   "id": "4c2d9127-29b4-4c22-8454-771f59635c9a",
+   "slug": "keyword-errata",
+   "descendants": true
   },
   {
    "id": "4c321d05-a817-4d01-9763-34c4832767d6",
@@ -6379,6 +6430,10 @@
    "slug": "unique-plane-type"
   },
   {
+   "id": "4e29adca-a6db-45c1-b2e1-8384d9864850",
+   "slug": "great-designer-search-3"
+  },
+  {
    "id": "4e4cb870-3b33-49ff-8670-79198ce48fe4",
    "slug": "cycle-rav-bounceland"
   },
@@ -6431,6 +6486,14 @@
    "slug": "cycle-yfra-stx-student"
   },
   {
+   "id": "4fe619b0-a1c0-4c26-ae38-81ce3cf63e72",
+   "slug": "planeswalker-deck-staples"
+  },
+  {
+   "id": "4ff9f33e-0aaa-434a-80c9-0e83fe48894b",
+   "slug": "scene"
+  },
+  {
    "id": "5000bb65-1241-4733-b325-2ff46e21486f",
    "slug": "cycle-tla-bending-lesson"
   },
@@ -6441,6 +6504,10 @@
   {
    "id": "500fc4f8-8bb0-47e4-9c6e-6238c6fe0b32",
    "slug": "cycle-con-c-domain-spell"
+  },
+  {
+   "id": "501e710d-632e-4941-a2ec-aed2e39284f7",
+   "slug": "sth-storyline-in-cards"
   },
   {
    "id": "5037a9aa-225f-425b-a0fc-c1c2f9b11268",
@@ -6497,6 +6564,10 @@
   {
    "id": "524269d4-fa42-4a65-8d39-98b390c0fad0",
    "slug": "burn-bright-with-set-mechanic"
+  },
+  {
+   "id": "524a698a-658f-4ea7-ab6d-5b5c5978cc20",
+   "slug": "legendary-team-up"
   },
   {
    "id": "525bf5bc-c16c-4c9d-a276-0aced4f7556f",
@@ -6619,6 +6690,10 @@
    "slug": "cycle-mkm-r-two-color-legend"
   },
   {
+   "id": "55e0c537-549c-4ecb-baf0-04154f921294",
+   "slug": "exo-storyline-in-cards"
+  },
+  {
    "id": "55e1d184-50c3-4fc9-b06e-7936e1a2773e",
    "slug": "type-errata-falcon"
   },
@@ -6633,10 +6708,6 @@
   {
    "id": "56659949-1ebe-493f-9df7-942be3a43e6a",
    "slug": "cycle-fin-r-two-color"
-  },
-  {
-   "id": "566d04ba-f3c8-40b3-9d80-bab12c5dba6d",
-   "slug": "planeswalkerfall"
   },
   {
    "id": "5676a339-17cc-4053-898c-249b8296a2d8",
@@ -6655,10 +6726,6 @@
    "slug": "cycle-turbulent-land"
   },
   {
-   "id": "571f7d0a-3a0a-47f3-81f6-3005ad8f2a34",
-   "slug": "unique-keyword"
-  },
-  {
    "id": "574fa310-f2c4-428d-af01-d75c0a4eac50",
    "slug": "cycle-kld-puzzleknot"
   },
@@ -6673,10 +6740,6 @@
   {
    "id": "57b4ee79-fe1f-46c4-bbd7-d01c7a6004fd",
    "slug": "cycle-clb-u-initiative"
-  },
-  {
-   "id": "57da19f9-e386-4f00-989c-b3f0dd12deee",
-   "slug": "old-fight"
   },
   {
    "id": "57fa117d-0b5f-4ab1-8d27-1689e45b3359",
@@ -6792,7 +6855,8 @@
   },
   {
    "id": "5a0a0531-5462-477d-add9-886148c4413f",
-   "slug": "card-names"
+   "slug": "card-names",
+   "descendants": true
   },
   {
    "id": "5a244dd0-c94d-4de1-b885-cea1d8fde7ce",
@@ -6835,10 +6899,6 @@
    "slug": "cycle-eld-hybrid"
   },
   {
-   "id": "5b76080e-21d7-4500-99a2-380a633aa1ba",
-   "slug": "graveyard-order-matters"
-  },
-  {
    "id": "5bac8f7f-551e-412b-9d42-2cb2fb78f447",
    "slug": "cycle-mmq-flash-aura"
   },
@@ -6859,8 +6919,17 @@
    "slug": "cycle-khm-legendary-signpost"
   },
   {
+   "id": "5bf50806-05ad-4d41-bdd7-91bf80eec918",
+   "slug": "star-trek-episode-saga"
+  },
+  {
    "id": "5c173edb-b311-441b-b37d-60085c15e26a",
    "slug": "cycle-c13-alt-commander"
+  },
+  {
+   "id": "5c368f96-2e29-4d6b-930d-6cfc2af971d2",
+   "slug": "dnd",
+   "descendants": true
   },
   {
    "id": "5c628bce-73d0-4baa-b5ad-088398501ed1",
@@ -7083,10 +7152,6 @@
    "slug": "cycle-eoe-legend-after"
   },
   {
-   "id": "62a8649b-6aad-4a61-82f9-60d7bfe2b1ae",
-   "slug": "forestfall"
-  },
-  {
    "id": "62baa3fd-d7f9-4569-bc04-796975ec5db0",
    "slug": "cycle-mmq-enemy-hate"
   },
@@ -7207,10 +7272,6 @@
    "slug": "cycle-ons-m-cycling-land"
   },
   {
-   "id": "6667d6eb-71ef-492e-8955-113ff8c530c5",
-   "slug": "swampfall"
-  },
-  {
    "id": "66755a29-eaab-403b-89b9-1b362d3470c0",
    "slug": "cycle-ice-talisman"
   },
@@ -7247,8 +7308,16 @@
    "slug": "cycle-fut-augur"
   },
   {
+   "id": "67f391ef-82ac-4552-bf4c-8a069443eefb",
+   "slug": "one-off"
+  },
+  {
    "id": "68551cf2-c67e-43d5-a51d-62c4b549775e",
    "slug": "cycle-blb-m-mono-calamity"
+  },
+  {
+   "id": "68640370-b77d-424a-8aea-6f9f381b9bef",
+   "slug": "front-card"
   },
   {
    "id": "686ae636-f92e-4977-9419-aa59f196abfe",
@@ -7273,6 +7342,10 @@
   {
    "id": "68cb1104-91ef-41ab-9ca8-19e97483e3aa",
    "slug": "cycle-mor-typal-reward-spell"
+  },
+  {
+   "id": "68f6a394-7d5b-47cd-92d7-e5003c0bcaae",
+   "slug": "dnd-book"
   },
   {
    "id": "691ba333-c323-453f-add3-0a87abe1ffb3",
@@ -7301,6 +7374,10 @@
   {
    "id": "6a39172a-8fb9-4cb3-85b3-68bc445c34d7",
    "slug": "cycle-con-shard-ability"
+  },
+  {
+   "id": "6a8328db-77a0-49a4-b5c1-05f15e12950a",
+   "slug": "reminder-card"
   },
   {
    "id": "6aac2279-1f2d-4fa6-bdd6-d3e6aec469a8",
@@ -7439,10 +7516,6 @@
    "slug": "cycle-inv-apprentice"
   },
   {
-   "id": "6fdcaa9b-5a33-4ea2-bd38-6b25c96495a2",
-   "slug": "color-ward"
-  },
-  {
    "id": "6ffbe425-dea7-4d37-b367-119943fe839b",
    "slug": "cycle-ltr-landcycler"
   },
@@ -7483,16 +7556,20 @@
    "slug": "cycle-inv-sacland"
   },
   {
+   "id": "720c8992-9710-4e6e-827d-ce667845334f",
+   "slug": "no-creature-type"
+  },
+  {
    "id": "720da0a3-fa12-427f-aa13-04b3fcea84e9",
    "slug": "cycle-fra-lorwyn-five"
   },
   {
-   "id": "7224b293-7400-4a60-8a1b-6aaa35e13e3c",
-   "slug": "color-change"
-  },
-  {
    "id": "723d4b95-5d92-4ff5-890f-7c4cb3b0632f",
    "slug": "cycle-tdc-alt-commander"
+  },
+  {
+   "id": "725ee054-65b5-4fa8-98d1-5843ef1fccce",
+   "slug": "eldrazi-titan"
   },
   {
    "id": "72941c9d-a437-417d-b2fd-40d5a59d5c4d",
@@ -7579,6 +7656,10 @@
    "slug": "cycle-eld-court-leader"
   },
   {
+   "id": "75aa4c0c-697d-4711-adb7-109757e0e3a1",
+   "slug": "references-keyword"
+  },
+  {
    "id": "75aaa920-c03e-4d66-839a-a4f13f235a9d",
    "slug": "cycle-rvr-r-two-color-legend"
   },
@@ -7603,8 +7684,16 @@
    "slug": "cycle-eve-r-chroma"
   },
   {
+   "id": "762a6255-21d0-41ff-81a4-b203b5646713",
+   "slug": "unstable-secret-base"
+  },
+  {
    "id": "76391590-968e-4f00-afc9-2761ff86394b",
    "slug": "cycle-lea-red-escalate"
+  },
+  {
+   "id": "76767f50-661d-4420-aa6c-b523e1c28826",
+   "slug": "the-doctor"
   },
   {
    "id": "76817e41-7a85-4245-b493-7d0181242854",
@@ -7647,10 +7736,6 @@
    "slug": "cycle-vow-draft-signpost"
   },
   {
-   "id": "7788297d-aa4c-4c2d-b5ca-eff40f1e6ba9",
-   "slug": "draft-matters"
-  },
-  {
    "id": "77bb43b7-3134-4382-bb9f-4b078c7255bc",
    "slug": "type-errata-specific-snake"
   },
@@ -7681,14 +7766,6 @@
   {
    "id": "7877415a-e579-4d99-b5f5-bc258108b197",
    "slug": "cycle-mir-enemy-forward-hate"
-  },
-  {
-   "id": "789fa21d-01d3-4eaf-b360-0fa1b260c122",
-   "slug": "landhome"
-  },
-  {
-   "id": "78b3b073-0a70-4249-b1d0-8b047dbc3702",
-   "slug": "deprecated-untapped-artifact"
   },
   {
    "id": "78cc2070-3b24-41f7-aaa3-8fc173ab45a3",
@@ -7732,7 +7809,8 @@
   },
   {
    "id": "79bfc75b-78e1-46ba-9527-3ebaff284aad",
-   "slug": "draft-signpost"
+   "slug": "draft-signpost",
+   "descendants": true
   },
   {
    "id": "79c7f421-9611-4cde-84e7-94749893e393",
@@ -7743,12 +7821,20 @@
    "slug": "cycle-ala-herald"
   },
   {
+   "id": "7a001139-413c-475a-8f52-dfb8a3e2b7f6",
+   "slug": "potentially-black-border"
+  },
+  {
    "id": "7a0786e2-349b-40dc-91db-5c9123c1d467",
    "slug": "cycle-lci-landcycler"
   },
   {
    "id": "7a0d043b-ca40-482c-a2cf-0d18f5d53943",
    "slug": "cycle-fin-u-summon"
+  },
+  {
+   "id": "7a0d5fcf-1f73-4c45-ac27-679c93bbe9bf",
+   "slug": "dnd-character"
   },
   {
    "id": "7aa4d405-d410-4edc-9ce7-e436b4e11727",
@@ -7799,8 +7885,16 @@
    "slug": "cycle-shm-witch"
   },
   {
+   "id": "7cb4c892-e65b-468a-9053-e2f0f47154b3",
+   "slug": "keyword-errata-hexproof"
+  },
+  {
    "id": "7cb9fabd-779a-46f9-ad5a-4f8d0cf8d559",
    "slug": "cycle-znr-multiclass-creature"
+  },
+  {
+   "id": "7cc3d611-1624-4335-a4f6-8226f527ba67",
+   "slug": "squad-token"
   },
   {
    "id": "7ccdca75-d360-49e2-ab66-fe0ba03c6360",
@@ -7821,6 +7915,10 @@
   {
    "id": "7cedac4c-9e9a-4353-b05d-215de160392a",
    "slug": "cycle-tor-black-dreams"
+  },
+  {
+   "id": "7cf712eb-1472-491d-8966-e682506db8b8",
+   "slug": "invitational-card"
   },
   {
    "id": "7d07f6a0-87e4-432b-ac02-74459428042f",
@@ -8059,10 +8157,6 @@
    "slug": "supercycle-legendary-land"
   },
   {
-   "id": "85b1752c-eb9a-47e9-b5f3-eb7aad93f897",
-   "slug": "delayed-cantrip"
-  },
-  {
    "id": "85c74761-cfa9-40e6-b096-466292b7f461",
    "slug": "cycle-inv-split-card"
   },
@@ -8212,7 +8306,8 @@
   },
   {
    "id": "8a7328cb-d21a-436a-a311-f05dc09c2190",
-   "slug": "staple-with-set-s-mechanic"
+   "slug": "staple-with-set-s-mechanic",
+   "descendants": true
   },
   {
    "id": "8a78dbd3-e0ed-44f5-ace1-710ae9ba0a2b",
@@ -8287,6 +8382,10 @@
    "slug": "cycle-fdn-r-two-color"
   },
   {
+   "id": "8c83e22b-df9a-4e50-a459-c041033043b0",
+   "slug": "keyword-errata-surveil"
+  },
+  {
    "id": "8c92e3eb-72c9-4bda-92bd-ba445c89721d",
    "slug": "cycle-stx-hhhh"
   },
@@ -8295,12 +8394,17 @@
    "slug": "cycle-stx-double-keyword"
   },
   {
-   "id": "8ca9289f-34cf-4b96-966a-eb7cb95e9293",
-   "slug": "unique-evasion"
-  },
-  {
    "id": "8cb77281-6fad-42f4-8abf-ddd34e5a9d76",
    "slug": "cycle-msc-face-commander"
+  },
+  {
+   "id": "8ce5014f-b325-4293-b350-d10d90a55d22",
+   "slug": "unstable-variant",
+   "descendants": true
+  },
+  {
+   "id": "8cf42d01-54e3-4744-9966-ebab4bc57583",
+   "slug": "wth-storyline-in-cards"
   },
   {
    "id": "8cffb9c4-ef00-4b21-8f7d-dff4598b4ffa",
@@ -8323,16 +8427,16 @@
    "slug": "cycle-shm-allied-selfboost"
   },
   {
-   "id": "8dbcb004-c2f8-4c0c-9aae-68dd9fbb01b0",
-   "slug": "dexterity"
-  },
-  {
    "id": "8df8af63-2589-44cf-bc8a-ab2aa6ec5098",
    "slug": "cycle-mkm-draft-signpost"
   },
   {
    "id": "8e04bc17-f0d6-430d-84cb-90b1b4149ad8",
    "slug": "cycle-tmt-signpost-noncreature"
+  },
+  {
+   "id": "8e1c65a6-f82b-4da0-9651-3ccf5c0379bc",
+   "slug": "player-spotlight"
   },
   {
    "id": "8e2db457-57ea-4f28-acd3-8cfa50a2da99",
@@ -8455,6 +8559,10 @@
    "slug": "cycle-iko-keyword-monster"
   },
   {
+   "id": "92058abd-2544-49e5-9325-1156e67466f2",
+   "slug": "sword-of-x-and-y"
+  },
+  {
    "id": "920d8719-92d4-4595-923d-3b44c5eacbb7",
    "slug": "cycle-c17-curse"
   },
@@ -8559,6 +8667,10 @@
    "slug": "cycle-lgn-invoker"
   },
   {
+   "id": "94e75aba-dd29-40ca-bb0a-fca445742798",
+   "slug": "class-type-only"
+  },
+  {
    "id": "94f1ed69-b1ce-453b-b6ca-6c24891b8650",
    "slug": "cycle-tla-r-two-color"
   },
@@ -8585,10 +8697,6 @@
   {
    "id": "9577023d-3ea3-4f93-9ef9-2f39f88e4bd4",
    "slug": "cycle-m15-sedge-creature"
-  },
-  {
-   "id": "95900bb1-bb26-4a52-bc1a-94f4f894d200",
-   "slug": "old-lifelink"
   },
   {
    "id": "95a95db2-2701-4259-a024-9389c1474e66",
@@ -8651,6 +8759,10 @@
    "slug": "cycle-c14-planeswalker"
   },
   {
+   "id": "97dc6a1e-f6d5-46b6-afee-df9cd1c865c1",
+   "slug": "meme"
+  },
+  {
    "id": "984ea619-054a-4aa4-8b31-3f882d5fee02",
    "slug": "cycle-eld-c-adamant-spell"
   },
@@ -8665,10 +8777,6 @@
   {
    "id": "98d478de-ac4a-4d88-9741-b47b2b71fd7c",
    "slug": "magic-term-name"
-  },
-  {
-   "id": "98ee92f3-6fba-4bda-a609-0fcbaaa95128",
-   "slug": "gives-sunburst"
   },
   {
    "id": "993f9717-336d-4a4c-b761-44b2de4b4422",
@@ -8689,6 +8797,10 @@
   {
    "id": "99fe681d-f020-40d2-8de1-25b4823dbc5c",
    "slug": "cycle-tmt-r-technique"
+  },
+  {
+   "id": "9a0f03d6-159a-4425-b205-8bd16b688d77",
+   "slug": "checklist-card"
   },
   {
    "id": "9a419ba7-496d-4763-b68b-ae7fea47ec4f",
@@ -8903,6 +9015,10 @@
    "slug": "cycle-war-u-two-color-spell"
   },
   {
+   "id": "a15d873a-a610-4bcf-b480-639d3f350db2",
+   "slug": "mixed-subtypes"
+  },
+  {
    "id": "a1afe4da-6dcf-40a6-9a4f-899b7c60e0f9",
    "slug": "cycle-ala-charm"
   },
@@ -8933,6 +9049,10 @@
   {
    "id": "a25b58d0-e44d-47bc-bcbe-8574b12f9511",
    "slug": "cycle-trk-draft-signpost"
+  },
+  {
+   "id": "a26602ef-606a-4373-9ec1-224f47f1aad0",
+   "slug": "mix-and-match"
   },
   {
    "id": "a2a43075-8ccd-4ffe-92db-9a14045078e1",
@@ -8992,15 +9112,16 @@
   },
   {
    "id": "a48e9cf5-08eb-466f-9ace-3a66c4c6c69a",
-   "slug": "type-errata"
-  },
-  {
-   "id": "a4a996c5-36b7-44de-aa7f-69731ebacccb",
-   "slug": "unique-counters-matter"
+   "slug": "type-errata",
+   "descendants": true
   },
   {
    "id": "a4d33237-588d-4d12-9d26-5ce9382d0100",
    "slug": "cycle-sos-dragon"
+  },
+  {
+   "id": "a4e566b7-da6a-4e67-8095-294d8bc09c0e",
+   "slug": "you-make-the-card"
   },
   {
    "id": "a503ada0-1570-4f47-bdb0-2e51c9dda237",
@@ -9227,8 +9348,8 @@
    "slug": "cycle-ktk-r-2mno-creature"
   },
   {
-   "id": "aab972b4-38f3-4c72-97ab-360264dfbf80",
-   "slug": "pseudo-equipment"
+   "id": "aa7a2baa-6fa2-437a-bc47-0cb26aabadd7",
+   "slug": "cover-card"
   },
   {
    "id": "aabb96eb-4b29-4b04-85bc-a730e4292e74",
@@ -9243,12 +9364,20 @@
    "slug": "cycle-mh3-energy-reservedlist"
   },
   {
+   "id": "aae7dce7-bc19-4eb3-8d41-9cea644210b7",
+   "slug": "un-forecast"
+  },
+  {
    "id": "ab258f13-8f6d-4020-8273-41d8e9c949c3",
    "slug": "cycle-mkm-m-two-color"
   },
   {
    "id": "ab4b1438-8ef6-49a8-965b-81599dfd5549",
    "slug": "cycle-mh2-r-two-color-new"
+  },
+  {
+   "id": "ab7991cf-2f13-41f3-8e77-84197f56a3d5",
+   "slug": "commander-set-booster-cards"
   },
   {
    "id": "ab864ad9-6141-4d93-b865-1165d2a28019",
@@ -9385,6 +9514,10 @@
   {
    "id": "b0763b72-5cb3-4d5a-91a4-b0975eacd537",
    "slug": "cycle-mmq-monger"
+  },
+  {
+   "id": "b0fea3d7-40f6-4858-b6fd-fbe7f662e5da",
+   "slug": "fire-drake"
   },
   {
    "id": "b103c83c-9c02-498f-930a-2e6156fbc396",
@@ -9551,10 +9684,6 @@
    "slug": "cycle-ori-plane-enchantment"
   },
   {
-   "id": "b6dbd119-7373-4508-bcf2-cc458d3bbf96",
-   "slug": "pseudo-ante"
-  },
-  {
    "id": "b6df0d36-ef84-497b-9aa0-fd0fc8934923",
    "slug": "cycle-msc-landcycler"
   },
@@ -9565,10 +9694,6 @@
   {
    "id": "b7446c75-9e6f-4e97-99c2-ba6eb200b8ec",
    "slug": "cycle-shm-allied-conspire"
-  },
-  {
-   "id": "b75c36be-e4bb-4a4e-9281-eedbd1229963",
-   "slug": "old-blocking-deathtouch"
   },
   {
    "id": "b7663f72-16b8-4e95-af2b-a158ae5ccfc5",
@@ -9583,6 +9708,10 @@
    "slug": "cycle-sok-maro-spell"
   },
   {
+   "id": "b7f08ec1-a152-4f4c-a271-e3528be68a75",
+   "slug": "no-planeswalker-type"
+  },
+  {
    "id": "b807c7be-cf89-4b5a-973d-a0c5cd6a2269",
    "slug": "cycle-tmt-leonardo-vertical"
   },
@@ -9591,8 +9720,16 @@
    "slug": "cycle-tmc-teamup"
   },
   {
+   "id": "b8359e25-00da-434a-8540-ec8df58652b2",
+   "slug": "counts-as-a-type"
+  },
+  {
    "id": "b84201bf-b16e-4765-bd32-f29aa94c2a93",
    "slug": "cycle-cmr-m-partner"
+  },
+  {
+   "id": "b8692339-8dbf-418c-87ae-b0767153f7f0",
+   "slug": "usg-storyline-in-cards"
   },
   {
    "id": "b88aa746-a312-4de8-8ec7-a510d0a07c0c",
@@ -9633,6 +9770,10 @@
   {
    "id": "ba65af7b-4bd6-4079-b5d7-51aa20f55879",
    "slug": "cycle-da1-stage"
+  },
+  {
+   "id": "ba733b74-abf7-48f2-8a4a-8f3e25458ec1",
+   "slug": "un-type-line"
   },
   {
    "id": "bab5b996-c5a5-46d0-b81e-a63581d01824",
@@ -9707,16 +9848,16 @@
    "slug": "cycle-pls-r-two-color"
   },
   {
-   "id": "bd371b31-e582-4a78-bbf5-cfce3c2d4d2a",
-   "slug": "color-spent-matters"
-  },
-  {
    "id": "bd37a060-0a25-4dde-aa4e-493fad055969",
    "slug": "cycle-isd-draft-signpost"
   },
   {
    "id": "bd3f4e93-67fe-46b9-8248-22d9f1404666",
    "slug": "cycle-mh2-no-mana-cost-suspend"
+  },
+  {
+   "id": "bd41ee17-7e59-499e-8a99-f193c0db77e0",
+   "slug": "liliana-s-pact-demon"
   },
   {
    "id": "bd4754ec-77fb-464a-a8dd-d816a500219d",
@@ -9749,6 +9890,10 @@
   {
    "id": "bea6259c-e641-4181-804f-9b0df7fb90d6",
    "slug": "cycle-unk-devoted"
+  },
+  {
+   "id": "bec16824-56f2-4c16-bbc9-465cb964ac54",
+   "slug": "playtest-forecast"
   },
   {
    "id": "bec3c548-f65e-4327-bb8d-8e4aa3842eea",
@@ -9799,6 +9944,10 @@
    "slug": "cycle-block-ths-scry-land"
   },
   {
+   "id": "bfebf6c0-2d25-4ee8-ae1e-ca9b3a5e80a2",
+   "slug": "substitute-card"
+  },
+  {
    "id": "bff5213b-3a8d-428c-9652-042bf13d2d1a",
    "slug": "cycle-dmu-u-back-en-kicker"
   },
@@ -9827,10 +9976,6 @@
    "slug": "cycle-plc-split-vertical"
   },
   {
-   "id": "c192781d-c365-487f-89ce-cd5e7e636c48",
-   "slug": "unique-enchant-target"
-  },
-  {
    "id": "c1eabfea-1b43-4c74-86f1-4f97a652cf6f",
    "slug": "cycle-cmd-alt-commander"
   },
@@ -9857,10 +10002,6 @@
   {
    "id": "c2cea64a-dbbb-41d7-a5d5-0d8b81217499",
    "slug": "cycle-tsp-totem"
-  },
-  {
-   "id": "c314e643-beae-42f5-9915-939ad398378d",
-   "slug": "plainsfall"
   },
   {
    "id": "c3797eb2-044b-4b49-afe9-96672fea68b4",
@@ -9929,10 +10070,6 @@
   {
    "id": "c66444c7-7cda-4398-8f52-0856ca785e42",
    "slug": "cycle-tla-shrine"
-  },
-  {
-   "id": "c67b2b59-4158-4971-9c25-bbc52a3afa7f",
-   "slug": "deprecated-mechanics"
   },
   {
    "id": "c6b4d855-398f-4671-b18d-2437e0792c1a",
@@ -10027,6 +10164,10 @@
    "slug": "cycle-snc-u-signpost-nonc"
   },
   {
+   "id": "c9158c19-1a1d-431f-ab9c-2d807b1a82a8",
+   "slug": "guest-designer"
+  },
+  {
    "id": "c940421b-c137-485e-8807-f17f38cfb6b7",
    "slug": "cycle-pcy-rhystic-bonus"
   },
@@ -10044,7 +10185,8 @@
   },
   {
    "id": "c9a63005-e834-46ec-a8ed-285fabca97eb",
-   "slug": "unique-mana-cost"
+   "slug": "unique-mana-cost",
+   "descendants": true
   },
   {
    "id": "c9cb156a-c846-4889-8bcc-e116cb0c08dc",
@@ -10079,6 +10221,10 @@
    "slug": "cycle-sos-lesson"
   },
   {
+   "id": "cac162d3-d3a0-464f-b2b4-899072cac6a1",
+   "slug": "offspring-token"
+  },
+  {
    "id": "cac9d1f2-2d74-4eb2-87c8-13ae83945a03",
    "slug": "cycle-clb-forward-ally-legend"
   },
@@ -10093,10 +10239,6 @@
   {
    "id": "cb07a71e-c2b5-493b-8f20-8867f5128a72",
    "slug": "cycle-blc-face-commander"
-  },
-  {
-   "id": "cb18b65b-aa89-458a-a233-54b404636376",
-   "slug": "snowfall"
   },
   {
    "id": "cb397f66-ba94-411b-9219-9fa2d22950b3",
@@ -10159,6 +10301,10 @@
    "slug": "cycle-clb-alt-commander"
   },
   {
+   "id": "cce2558c-13c4-4f5e-890b-6578a20245cf",
+   "slug": "token-version-of-a-card"
+  },
+  {
    "id": "ccefcfb8-702d-43ae-bd47-cdc1ec1eb478",
    "slug": "cycle-plc-magus"
   },
@@ -10199,6 +10345,10 @@
    "slug": "cycle-iko-triome"
   },
   {
+   "id": "ce8745ae-bc59-4f40-997c-ee47b12373d9",
+   "slug": "embalm-token"
+  },
+  {
    "id": "ceb8e894-4c04-4516-9a69-85c2aaae1657",
    "slug": "cycle-khm-draft-signpost"
   },
@@ -10213,6 +10363,10 @@
   {
    "id": "cf471f71-c3e5-4c07-a591-800d2c579793",
    "slug": "cycle-con-u-tricolor"
+  },
+  {
+   "id": "cf872a5c-d7bb-432b-acec-6ecd04589989",
+   "slug": "unprinted-token"
   },
   {
    "id": "cf91b6bd-a079-449e-96dc-b69a0c3fd3b6",
@@ -10255,12 +10409,12 @@
    "slug": "cycle-iko-companion"
   },
   {
-   "id": "d11e20ac-3e4c-4236-b0c3-0764beb9d7f5",
-   "slug": "cycle-m14-r-sliver"
+   "id": "d1097748-bb75-4605-9bd3-4da1cf148667",
+   "slug": "keyword-errata-scry"
   },
   {
-   "id": "d137110a-311d-4031-9312-6c7c8d3b1efc",
-   "slug": "unique-type-exclusion"
+   "id": "d11e20ac-3e4c-4236-b0c3-0764beb9d7f5",
+   "slug": "cycle-m14-r-sliver"
   },
   {
    "id": "d1547446-0732-4862-8f92-f5a09c824c06",
@@ -10313,10 +10467,6 @@
   {
    "id": "d2817dd0-ae7c-4661-a8de-0de8ef872d5a",
    "slug": "cycle-blb-valley-caller"
-  },
-  {
-   "id": "d29bf194-de0f-4c45-9421-9159197d8c72",
-   "slug": "expansion-sweeper"
   },
   {
    "id": "d2a30a22-0840-4767-a276-68b109430656",
@@ -10385,10 +10535,6 @@
   {
    "id": "d4a2575f-6101-4042-aee8-16ed7dcc052f",
    "slug": "cycle-stx-student"
-  },
-  {
-   "id": "d4f54b51-2d77-402c-8f7a-f1dcbebbb2f2",
-   "slug": "color-count-matters"
   },
   {
    "id": "d4feea81-9dec-4a2e-91a5-32b48ebe5ba6",
@@ -10623,6 +10769,10 @@
    "slug": "cycle-tla-landcycler"
   },
   {
+   "id": "ddf357c2-aa39-411d-9ac4-a18336d7eefa",
+   "slug": "tmp-storyline-in-cards"
+  },
+  {
    "id": "de047854-84a7-4337-8add-03ecc81606a3",
    "slug": "cycle-khm-realm"
   },
@@ -10661,10 +10811,6 @@
   {
    "id": "dea843f0-c944-429a-b9c4-6395be968d1a",
    "slug": "cycle-som-vanilla-creature"
-  },
-  {
-   "id": "dea8e447-bbb4-4777-b59d-7158f3513d10",
-   "slug": "color-choose-land"
   },
   {
    "id": "dec26caf-5043-4f05-888d-39c34220b699",
@@ -10707,12 +10853,20 @@
    "slug": "cycle-soi-vessel"
   },
   {
+   "id": "e0e629ab-2536-472f-a3c3-bf95724c0ce1",
+   "slug": "mirrored-knight"
+  },
+  {
    "id": "e113f137-9387-49ea-8ebf-597cbd23d563",
    "slug": "cycle-tdm-utility-land"
   },
   {
    "id": "e11b3a2c-8548-40a0-b8d8-0387fbbc11b6",
    "slug": "creature-type-ship"
+  },
+  {
+   "id": "e12fd27b-8119-469b-832f-72e3f78fbfe1",
+   "slug": "dnd-monster"
   },
   {
    "id": "e1464fdb-6331-461a-bd5d-de2b3268678c",
@@ -10839,6 +10993,10 @@
    "slug": "cycle-m19-mare"
   },
   {
+   "id": "e5b1af0c-12f7-475b-a16e-d7e5a89e4b55",
+   "slug": "bablovian-faction-leader"
+  },
+  {
    "id": "e5d9876c-6309-40d1-9673-64b7f9b77073",
    "slug": "cycle-afc-d20-spell"
   },
@@ -10875,6 +11033,10 @@
    "slug": "cycle-rna-guildmage"
   },
   {
+   "id": "e7209681-3921-4d27-b105-00bf2fd0ad5c",
+   "slug": "multiple-species-types"
+  },
+  {
    "id": "e72f8124-8f1e-4424-9906-1ca3035a0b19",
    "slug": "cycle-rav-guildhall"
   },
@@ -10905,10 +11067,6 @@
   {
    "id": "e880f9e5-d5c5-4401-b8e3-10f4a9abff7c",
    "slug": "cycle-dsk-leyline"
-  },
-  {
-   "id": "e8b963f7-8239-4324-963c-2088cbc0c485",
-   "slug": "landfall-other"
   },
   {
    "id": "e8bb8632-89ed-4f8c-8d5e-5096d0207723",
@@ -10967,6 +11125,10 @@
    "slug": "cycle-m12-planeswalker"
   },
   {
+   "id": "ea6951db-ac1a-4ec8-b0c1-fb43368099c5",
+   "slug": "phyrexian-token"
+  },
+  {
    "id": "ea6ef6f8-e998-4c40-ade3-0c3e2b04f481",
    "slug": "cycle-m20-draft-signpost"
   },
@@ -10995,10 +11157,6 @@
    "slug": "cycle-hob-company"
   },
   {
-   "id": "eaf5b567-6896-4520-b655-2ba1f9c17aaa",
-   "slug": "islandfall"
-  },
-  {
    "id": "eb28abeb-114b-4d3f-a6de-ab2a7a906588",
    "slug": "cycle-isd-allied-flashback"
   },
@@ -11013,6 +11171,10 @@
   {
    "id": "eb890b6b-000c-42e0-bac0-57b545a2fe20",
    "slug": "cycle-mor-u-evoke"
+  },
+  {
+   "id": "eba1595f-e88d-4829-a46b-86c9464c10b9",
+   "slug": "unstable-killbot"
   },
   {
    "id": "ebbed420-af9b-4858-bfcc-d83f04be50aa",
@@ -11037,6 +11199,10 @@
   {
    "id": "ec7c3550-2fdc-4acf-9a55-0bb6c9fa5393",
    "slug": "cycle-som-c-metalcraft"
+  },
+  {
+   "id": "ec91a2d0-ad78-470b-acc6-f88107eb2ff9",
+   "slug": "power-nine"
   },
   {
    "id": "ecd674aa-ec0c-4178-acc1-6eb90624a6b0",
@@ -11085,6 +11251,10 @@
   {
    "id": "eda182ce-7c03-4cf2-91fc-db676ce10fc2",
    "slug": "cycle-m15-same-color-enhancer"
+  },
+  {
+   "id": "eddc02f5-621f-449e-88a2-46a6ed9a0a8d",
+   "slug": "that-s-how-the-game-works"
   },
   {
    "id": "ede50a74-afe1-4bc8-8d12-e4c66a8cf317",
@@ -11145,6 +11315,10 @@
   {
    "id": "ef90a593-9499-4787-8950-694045975574",
    "slug": "cycle-zen-c-kicker"
+  },
+  {
+   "id": "efd1bdc0-50f7-4e70-a02d-4d2c56464352",
+   "slug": "token-without-a-card"
   },
   {
    "id": "efdf2c78-76a2-46ad-8ca9-4a1f9d0c1c2b",
@@ -11255,10 +11429,6 @@
    "slug": "cycle-akh-cartouche"
   },
   {
-   "id": "f3d9abaf-3665-4987-8f9b-9cd86fdb7498",
-   "slug": "extra-draft"
-  },
-  {
    "id": "f3e17e6b-f902-4169-a767-a423e11cc82f",
    "slug": "cycle-blb-c-gift"
   },
@@ -11279,10 +11449,6 @@
    "slug": "cycle-block-grn-r-split"
   },
   {
-   "id": "f427b198-8523-4eff-aedc-8e7c001e97c0",
-   "slug": "any-zone-color-change"
-  },
-  {
    "id": "f43d4f69-5411-4d76-9086-535e8c265903",
    "slug": "cycle-hou-desert-cycling-land"
   },
@@ -11301,6 +11467,10 @@
   {
    "id": "f4e8ee3d-86d4-4d8c-b4cc-4e0151ebe6e6",
    "slug": "cycle-c20-monster-partner"
+  },
+  {
+   "id": "f5053da2-1293-4041-a6c6-444a24a38688",
+   "slug": "day-zero-errata"
   },
   {
    "id": "f50a8c60-c39b-4ad4-a133-512d176774c9",
@@ -11337,6 +11507,11 @@
   {
    "id": "f5e119dc-2230-435c-b87c-9383f46e0aa1",
    "slug": "cycle-uds-growing-enchantment"
+  },
+  {
+   "id": "f60d961b-2d3c-4d4f-b5a5-7e94f5bda745",
+   "slug": "multi-character-card",
+   "descendants": true
   },
   {
    "id": "f6140182-77aa-4872-84c3-6391f780f9ca",
@@ -11417,10 +11592,6 @@
   {
    "id": "f83d0a99-2e2e-4c10-950c-c0048f93a44c",
    "slug": "cycle-trk-test"
-  },
-  {
-   "id": "f85a2d76-cc7a-414b-9151-1288bfdaacd1",
-   "slug": "thingfall"
   },
   {
    "id": "f85a3b9e-30a3-4096-8a7f-d3626c3d5251",
@@ -11581,6 +11752,10 @@
   {
    "id": "fde461c4-433b-475e-a633-cefdb28e4d32",
    "slug": "cycle-lea-moxen"
+  },
+  {
+   "id": "fde52f11-9c16-4cfa-80ca-f0636864e727",
+   "slug": "digital-replacement"
   },
   {
    "id": "fe0802b5-1a09-4fad-af2f-d1fa104b1ee4",
