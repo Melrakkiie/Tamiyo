@@ -1938,6 +1938,56 @@ paths:
         "500":
           $ref: "#/components/responses/InternalError"
 
+  /deck/{id}/owned-cards:
+    parameters:
+      - $ref: "#/components/parameters/DeckID"
+    post:
+      tags: [deck-cards]
+      summary: Which cards the caller owns, and which copy to add to this deck
+      description: >
+        Changes nothing. Only owned names are listed, as sent and in the order
+        sent, a repeated name once. Names match in any printing or finish,
+        ignoring case and extra spaces, " / " and " // " alike, on the full
+        name or the front face's. Copies in a storage locked against this deck
+        don't count.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                names:
+                  type: array
+                  minItems: 1
+                  maxItems: 175
+                  items:
+                    type: string
+              required: [names]
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/OwnedCards"
+        "400":
+          description: id is not a UUID, or names is empty or has more than 175 names
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "404":
+          description: Deck not found (or not owned by the authenticated user).
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "500":
+          $ref: "#/components/responses/InternalError"
+
   /deck/{id}/view:
     parameters:
       - $ref: "#/components/parameters/DeckID"
@@ -4494,6 +4544,27 @@ components:
           type: integer
           minimum: 50
           maximum: 200
+
+    OwnedCards:
+      type: object
+      properties:
+        cards:
+          type: array
+          items:
+            type: object
+            properties:
+              name:
+                type: string
+              card_id:
+                type: integer
+                nullable: true
+                description: >
+                  The copy to give to PUT /deck/{id}/cards/{card_id}: one in no
+                  deck first, otherwise one in another deck, non-foil first,
+                  then the oldest. Null when every copy is already in this
+                  deck, on any board.
+            required: [name, card_id]
+      required: [cards]
 
     DeckOwnership:
       type: object
