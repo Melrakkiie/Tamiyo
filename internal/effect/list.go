@@ -16,15 +16,18 @@ type Listed struct {
 	Main bool
 }
 
+type Exclusion struct {
+	// Descendants also leaves out every descendant, the ones Tagger adds later too.
+	Descendants bool
+}
+
 // List is the reviewed list, keyed by Tagger's tag id.
 type List struct {
 	Effects map[string]Listed
 	// Excluded holds the tags that never come out, listed effects included.
-	// True also excludes every descendant, the ones Tagger adds later too.
-	Excluded map[string]bool
+	Excluded map[string]Exclusion
 }
 
-// ReviewedList is the embedded list.
 func ReviewedList() List {
 	var file struct {
 		Effects []struct {
@@ -42,13 +45,13 @@ func ReviewedList() List {
 	}
 	list := List{
 		Effects:  make(map[string]Listed, len(file.Effects)),
-		Excluded: make(map[string]bool, len(file.ExcludedTags)),
+		Excluded: make(map[string]Exclusion, len(file.ExcludedTags)),
 	}
 	for _, e := range file.Effects {
 		list.Effects[e.ID] = Listed{Name: e.NameFR, Main: e.Priority == "main"}
 	}
 	for _, t := range file.ExcludedTags {
-		list.Excluded[t.ID] = t.Descendants
+		list.Excluded[t.ID] = Exclusion{Descendants: t.Descendants}
 	}
 	return list
 }

@@ -27,8 +27,7 @@ var testList = List{
 		"counters": {Name: "Double les marqueurs", Main: true},
 		"replace":  {Name: "Remplace", Main: false},
 	},
-	// true also leaves out the descendants
-	Excluded: map[string]bool{"cycle": true, "errata": false, "counters-off": false},
+	Excluded: map[string]Exclusion{"cycle": {Descendants: true}, "errata": {}, "counters-off": {}},
 }
 
 func cardOf(t *testing.T, list List, tags ...Tag) Card {
@@ -55,7 +54,7 @@ func TestService_ExcludedTagsNeverComeOutRaw(t *testing.T) {
 }
 
 func TestService_AListedEffectCanBeExcluded(t *testing.T) {
-	list := List{Effects: testList.Effects, Excluded: map[string]bool{"tokens": false}}
+	list := List{Effects: testList.Effects, Excluded: map[string]Exclusion{"tokens": {}}}
 	effects := effectsOf(t, list,
 		Tag{ID: "tokens", Slug: "synergy-token", Direct: true},
 		Tag{ID: "doubler", Slug: "token-doubler", Direct: true, ParentIDs: []string{"tokens"}},
@@ -195,7 +194,7 @@ func TestEmbeddedList(t *testing.T) {
 	assert.Len(t, list.Effects, 600)
 	assert.Equal(t, Listed{Name: "Double les jetons", Main: true}, list.Effects["555bae1d-4eeb-4310-9ed5-cf66378f264f"])
 	// a printed cycle and its whole family, and one card name tag
-	assert.True(t, list.Excluded["1adda1a4-e23d-4212-a4da-58303a20e00c"])
+	assert.True(t, list.Excluded["1adda1a4-e23d-4212-a4da-58303a20e00c"].Descendants)
 	assert.Contains(t, list.Excluded, "001b5d5f-2ce6-4377-9f51-a8dfd91835ae")
 }
 

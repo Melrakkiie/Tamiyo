@@ -59,7 +59,6 @@ func NewService(tags tagReader, list List) *Service {
 	return &Service{tags: tags, list: list}
 }
 
-// ForCard returns at most five effects, the most telling first.
 func (s *Service) ForCard(ctx context.Context, oracleID string) (Card, error) {
 	tags, err := s.tags.CardTags(ctx, oracleID)
 	if err != nil {
@@ -153,7 +152,7 @@ func (s *Service) excluded(id string, parents map[string][]string) bool {
 		return true
 	}
 	for a := range ancestors(id, parents) {
-		if s.list.Excluded[a] {
+		if s.list.Excluded[a].Descendants {
 			return true
 		}
 	}
