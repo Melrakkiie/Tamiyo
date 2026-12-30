@@ -679,12 +679,23 @@ What a card does in play, for the card with this Scryfall oracle id: at most fiv
 
 The tags are downloaded in the background once a day; a failed or empty download keeps the last ones and is retried after 15 minutes.
 
+`broader` is the effect this one can widen to: among its listed ancestors, the one with the fewest cards (then slug), `null` when it has none.
+
+A card with no listed effect gets its raw Tagger tags instead, and `raw` is `true`: its own direct tags (not their ancestors), fewest cards first, then slug, five at most, with Tagger's English label as `name` and `broader` always `null`.
+
+Tags that are not about play (card names, errata, printed cycles, in-jokes) never come out. They are the `excluded_tags` of [`effects.json`](../internal/effect/effects.json), which also disables a listed effect or a raw tag.
+
 **Response `200 OK`**
 ```json
-{ "effects": [{ "name": "Double les jetons", "slug": "token-doubler" }] }
+{
+  "raw": false,
+  "effects": [
+    { "name": "Double les jetons", "slug": "token-doubler", "broader": null }
+  ]
+}
 ```
 
-An unknown card, or one with no listed effect, gives `{ "effects": [] }`.
+An unknown card, or one whose tags are all left out, gives `{ "raw": false, "effects": [] }`.
 
 **Errors:** `400` `oracle_id` is not a UUID, `503` the tags have never been downloaded yet (`{"error": "effects are not available yet"}`)
 
