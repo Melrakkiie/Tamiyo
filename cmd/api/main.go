@@ -28,6 +28,7 @@ import (
 	"Melrakkiie/Tamiyo/internal/deck"
 	"Melrakkiie/Tamiyo/internal/deckinsights"
 	"Melrakkiie/Tamiyo/internal/deckshare"
+	"Melrakkiie/Tamiyo/internal/effect"
 	"Melrakkiie/Tamiyo/internal/emailchange"
 	"Melrakkiie/Tamiyo/internal/emailverification"
 	"Melrakkiie/Tamiyo/internal/exchangerate"
@@ -145,12 +146,16 @@ func main() {
 	followHandler := follow.NewHandler(follow.NewService(follow.NewPostgresRepository(db)))
 	preferenceHandler := preference.NewHandler(preference.NewService(preference.NewPostgresRepository(db)))
 
+	effectRepo := effect.NewPostgresRepository(db)
+	effectHandler := effect.NewHandler(effect.NewService(effectRepo, effect.ReviewedList()))
+
 	healthHandler := health.NewHandler(db)
 
 	refresherCtx, stopRefresher := context.WithCancel(context.Background())
 	defer stopRefresher()
 	go printing.NewRefresher(printing.NewPostgresRepository(db), scryfall.NewClient(), logger).Run(refresherCtx)
 	go exchangerate.NewRefresher(exchangeRateRepo, exchangerate.FallbackSource{exchangerate.NewECBClient(), exchangerate.NewFrankfurterClient()}, logger).Run(refresherCtx)
+	go effect.NewRefresher(effectRepo, scryfall.NewClient(), logger).Run(refresherCtx)
 
 	// Separate per-IP budgets, same settings: failed sign-ins must not block email-link actions, and the reverse.
 	signInLimiter := ratelimit.NewLimiter(cfg.AuthRateLimitMax, cfg.AuthRateLimitWindow)
@@ -197,6 +202,7 @@ func main() {
 	emailVerificationHandler.RegisterProtectedRoutes(protected, ratelimit.Middleware(emailLinkLimiter))
 	preferenceHandler.RegisterRoutes(protected)
 	followHandler.RegisterRoutes(protected)
+	effectHandler.RegisterRoutes(protected)
 
 	srv := &http.Server{
 		Addr:              ":" + cfg.AppPort,

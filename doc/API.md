@@ -673,6 +673,21 @@ Delete **every** card of the account at once, with the same clean-up as above (e
 
 **Errors:** `400` `confirm=true` is missing
 
+### `GET /effects/:oracle_id`
+
+What a card does in play, for the card with this Scryfall oracle id: at most five effects, the most telling first. They come from the [oracle tags](https://tagger.scryfall.com) of Scryfall Tagger, narrowed to a reviewed list that gives each one a French name and a priority. A card has its tags and every ancestor of theirs; an effect is left out when a narrower one of the card descends from it. The order is priority (main first), then number of cards with that tag or a descendant (fewest first), then slug. `slug` is the current Tagger slug, for a Scryfall `otag:` search.
+
+The tags are downloaded in the background once a day; a failed or empty download keeps the last ones and is retried after 15 minutes.
+
+**Response `200 OK`**
+```json
+{ "effects": [{ "name": "Double les jetons", "slug": "token-doubler" }] }
+```
+
+An unknown card, or one with no listed effect, gives `{ "effects": [] }`.
+
+**Errors:** `400` `oracle_id` is not a UUID, `503` the tags have never been downloaded yet (`{"error": "effects are not available yet"}`)
+
 ---
 
 ## Storage
@@ -1951,6 +1966,7 @@ All error responses share the same shape:
 | `429 Too Many Requests` | Rate limit exceeded on an auth route (sign-in or email-link budget, see [rate limiting](#rate-limiting)). |
 | `500 Internal Server Error` | Unexpected failure (database unreachable, etc). |
 | `502 Bad Gateway` | A bulk import (see [Bulk Import](#bulk-import)) couldn't reach or parse a response from the Scryfall API. Body: `{"error": "could not resolve cards against scryfall"}`. |
+| `503 Service Unavailable` | Card effects have not been downloaded yet ([`GET /effects/:oracle_id`](#get-effectsoracle_id)). |
 
 ### Validation rules summary
 

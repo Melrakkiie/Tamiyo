@@ -23,7 +23,8 @@ tamiyo/
 │   ├── bulk/             # bulk import/export routes (ManaBox, Moxfield)
 │   ├── deckinsights/     # deck legality, stats, combos + history routes
 │   ├── deckshare/        # public, read-only shared deck routes
-│   ├── scryfall/         # shared Scryfall API client (used by bulk and the printing refresher)
+│   ├── scryfall/         # shared Scryfall API client (used by bulk and the background refreshers)
+│   ├── effect/           # what a card does in play, from Scryfall Tagger's tags
 │   ├── commanderspellbook/ # Commander Spellbook client (deck combos)
 │   ├── printing/         # background refresh of printings' names, mana values, type lines, legalities, power and toughness, game changer flags
 │   ├── follow/           # users following each other
@@ -134,6 +135,10 @@ A storage can be locked so decks stop drawing from it (a collection binder, a tr
 ## Prices
 
 Prices show by default, in euros: the `show_prices` preference turns them off and `price_currency` picks euros (Cardmarket) or US dollars (TCGplayer), both from Scryfall. `GET /cards/value`, each storage's `value` and the `value` of `GET /deck/:id/stats` sum the prices in both currencies, foil prices for foil cards, proxies left out; the client shows the one the user picked. Etched foils with only an etched dollar price count it as their foil dollar price. A card with no euro price counts its dollar price converted at the European Central Bank's rate, fetched every 6 hours (from the ECB, or from Frankfurter, which republishes the same rates, when the ECB cannot be reached) and exposed by `GET /exchange-rate`. Collection, storage and deck values use the prices kept in `tamiyo.printings` and refreshed daily, the same ones card lists show. See [`doc/API.md`](./doc/API.md#prices-and-values).
+
+## Card effects
+
+`GET /effects/:oracle_id` returns up to five things a card does in play ("Double les jetons"), with their French names. They come from the oracle tags of [Scryfall Tagger](https://tagger.scryfall.com), which a background job downloads from Scryfall's bulk data once a day, narrowed to the reviewed list in [`internal/effect/effects.json`](./internal/effect/effects.json) ([ADR 0016](./docs/adr/0016-effect-list-lives-in-the-api.md)). To rename, reprioritise or disable an effect, edit that file. See [`doc/API.md`](./doc/API.md#get-effectsoracle_id).
 
 ## API Documentation
 
