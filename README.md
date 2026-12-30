@@ -129,7 +129,7 @@ The client IP used by the rate limits and the request logs is the socket address
 
 ## Locked storages
 
-A storage can be locked so decks stop drawing from it (a collection binder, a trade box), optionally keeping it open to a few decks. Its cards then no longer count as owned copies for the other decks' pending cards, and deck imports, duplications, finish and proxy switches and printing splits never put them in those decks. Nothing is blocked: a card can still be put in any deck explicitly. See [`doc/API.md`](./doc/API.md#storage).
+A storage can be locked so decks stop drawing from it (a collection binder, a trade box), optionally keeping it open to a few decks. Its cards then no longer count as owned copies for the other decks' pending cards, and deck imports, duplications, finish and proxy switches and printing splits never put them in those decks. `POST /deck/:id/owned-cards`, which tells which of a list of card names (up to 175) you own for a deck and which copy to add, leaves them out too. Nothing is blocked: a card can still be put in any deck explicitly. See [`doc/API.md`](./doc/API.md#storage).
 
 ## Prices
 
