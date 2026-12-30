@@ -238,6 +238,8 @@ type deckService interface {
 	CommitPendingCards(ctx context.Context, userID string, deckID string, req PendingCommit) (PendingCommitSummary, error)
 	switchService
 
+	FindOwnedNames(ctx context.Context, userID string, deckID string, names []string) ([]OwnedName, error)
+
 	GetCardTags(ctx context.Context, userID string, deckID string) (DeckTags, error)
 	SetCardTags(ctx context.Context, userID string, deckID string, cardName string, tags []string) (TaggedCard, error)
 	CreateTag(ctx context.Context, userID string, deckID string, tag string) (string, error)
@@ -267,6 +269,7 @@ func (h *Handler) RegisterRoutes(router gin.IRoutes) {
 	router.GET("/deck/:id/cards", h.getDeckCards)
 	router.PUT("/deck/:id/cards/:card_id", h.putCardInDeck)
 	router.DELETE("/deck/:id/cards/:card_id", h.removeCardFromDeck)
+	router.POST("/deck/:id/owned-cards", h.findOwnedCards)
 
 	router.GET("/deck/:id/pending", h.getPendingCards)
 	router.POST("/deck/:id/pending", h.addPendingCard)

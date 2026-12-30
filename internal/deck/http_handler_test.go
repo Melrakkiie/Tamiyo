@@ -17,6 +17,9 @@ import (
 type fakeService struct {
 	folderService
 
+	ownedNames    []OwnedName
+	ownedNamesErr error
+
 	decks       []Deck
 	getAllTotal int
 	getAllErr   error

@@ -1264,6 +1264,28 @@ Remove a card from a deck. **Idempotent** — always returns success, whether or
 
 ---
 
+### `POST /deck/:id/owned-cards`
+
+Which of these cards you own, and which copy to add to this deck (one of yours). Changes nothing.
+
+**Body** — 1 to 175 card names:
+```json
+{ "names": ["Sol Ring", "Fire // Ice", "Opt"] }
+```
+
+**Response `200 OK`**
+```json
+{ "cards": [{ "name": "Sol Ring", "card_id": 12 }, { "name": "Fire // Ice", "card_id": null }] }
+```
+
+Only owned names are listed, as sent and in the order sent, a repeated name once. Names match in any printing or finish, ignoring case and extra spaces, ` / ` and ` // ` alike, on the full name or the front face's. Copies in a [storage locked](#storage) against this deck don't count.
+
+`card_id` is the copy to give to [`PUT /deck/:id/cards/:card_id`](#put-deckidcardscard_id), picked as a deck import does: a copy in no deck first, otherwise one in another deck (it stays in that deck too), non-foil first, then the oldest; proxies count. It is `null` when every copy is already in this deck, on any board.
+
+**Errors:** `400` invalid `id`, empty or over 175 names · `404` deck not found · `500` unexpected server/database error
+
+---
+
 ### Pending cards (`/deck/:id/pending`)
 
 Cards wanted in a deck but not in the collection yet (typically picked on Scryfall from the deck page). They are stored per deck until they're added to the collection all at once. Each item has a `foil` and a `proxy` flag, and committing it creates cards with both.
