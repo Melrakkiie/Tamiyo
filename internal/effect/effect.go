@@ -20,6 +20,15 @@ type Tag struct {
 	ParentIDs []string
 	// CardCount counts the cards of the tag and of its descendants.
 	CardCount int
+	// Direct tells the card has the tag itself, not only through a descendant.
+	Direct bool
+}
+
+// Card is what a card does: listed effects, or its raw Tagger tags when it has
+// no listed effect.
+type Card struct {
+	Raw     bool
+	Effects []Effect
 }
 
 type Effect struct {
@@ -51,18 +60,18 @@ func NewService(tags tagReader, list map[string]Listed) *Service {
 }
 
 // ForCard returns at most five effects, the most telling first.
-func (s *Service) ForCard(ctx context.Context, oracleID string) ([]Effect, error) {
+func (s *Service) ForCard(ctx context.Context, oracleID string) (Card, error) {
 	tags, err := s.tags.CardTags(ctx, oracleID)
 	if err != nil {
-		return nil, err
+		return Card{}, err
 	}
 	if len(tags) == 0 {
 		loaded, err := s.tags.Loaded(ctx)
 		if err != nil {
-			return nil, err
+			return Card{}, err
 		}
 		if !loaded {
-			return nil, ErrNotLoaded
+			return Card{}, ErrNotLoaded
 		}
 	}
 
@@ -79,6 +88,10 @@ func (s *Service) ForCard(ctx context.Context, oracleID string) ([]Effect, error
 				hidden[id] = true
 			}
 		}
+	}
+
+	if len(candidates) == 0 {
+		return rawTags(tags), nil
 	}
 
 	var kept []Tag
@@ -112,7 +125,25 @@ func (s *Service) ForCard(ctx context.Context, oracleID string) ([]Effect, error
 		}
 		effects = append(effects, effect)
 	}
-	return effects, nil
+	return Card{Effects: effects}, nil
+}
+
+// rawTags keeps the card's own tags, the rarest first, so that a card with no
+// listed effect still has something to search for.
+func rawTags(tags []Tag) Card {
+	var own []Tag
+	for _, t := range tags {
+		if t.Direct {
+			own = append(own, t)
+		}
+	}
+	slices.SortFunc(own, fewestCards)
+
+	effects := make([]Effect, 0, maxEffects)
+	for _, t := range own[:min(len(own), maxEffects)] {
+		effects = append(effects, Effect{Name: t.Label, Slug: t.Slug})
+	}
+	return Card{Raw: len(effects) > 0, Effects: effects}
 }
 
 func fewestCards(a, b Tag) int {

@@ -57,7 +57,7 @@ func TestPostgresRepository_ReplaceAndReadCardTags(t *testing.T) {
 		{ID: rootID, Slug: "root", Label: "Root", ParentIDs: []string{leftID}, CardCount: 3},
 		{ID: leftID, Slug: "left", Label: "Left", ParentIDs: []string{rootID}, CardCount: 2},
 		{ID: sideID, Slug: "side", Label: "Side", ParentIDs: []string{cardID}},
-		{ID: leafID, Slug: "leaf", Label: "Leaf", ParentIDs: []string{leftID, sideID}, CardCount: 1},
+		{ID: leafID, Slug: "leaf", Label: "Leaf", ParentIDs: []string{leftID, sideID}, CardCount: 1, Direct: true},
 	}, sortedParents(tags))
 
 	require.Error(t, repo.Replace(ctx, []Tag{{ID: rootID, Slug: "new"}, {ID: rootID, Slug: "new"}}, nil))
@@ -68,7 +68,7 @@ func TestPostgresRepository_ReplaceAndReadCardTags(t *testing.T) {
 	require.NoError(t, repo.Replace(ctx, []Tag{{ID: rootID, Slug: "renamed", Label: "Root"}}, []Tagging{{OracleID: cardID, TagID: rootID}}))
 	tags, err = repo.CardTags(ctx, cardID)
 	require.NoError(t, err)
-	assert.Equal(t, []Tag{{ID: rootID, Slug: "renamed", Label: "Root", ParentIDs: []string{}}}, tags)
+	assert.Equal(t, []Tag{{ID: rootID, Slug: "renamed", Label: "Root", ParentIDs: []string{}, Direct: true}}, tags)
 
 	tags, err = repo.CardTags(ctx, rootID)
 	require.NoError(t, err)

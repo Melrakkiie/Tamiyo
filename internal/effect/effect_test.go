@@ -27,12 +27,45 @@ var testList = map[string]Listed{
 	"replace":  {Name: "Remplace", Main: false},
 }
 
-func effectsOf(t *testing.T, list map[string]Listed, tags ...Tag) []Effect {
+func cardOf(t *testing.T, list map[string]Listed, tags ...Tag) Card {
 	t.Helper()
 	service := NewService(fakeTags{loaded: true, cards: map[string][]Tag{"card": tags}}, list)
-	effects, err := service.ForCard(context.Background(), "card")
+	card, err := service.ForCard(context.Background(), "card")
 	require.NoError(t, err)
-	return effects
+	return card
+}
+
+func effectsOf(t *testing.T, list map[string]Listed, tags ...Tag) []Effect {
+	t.Helper()
+	return cardOf(t, list, tags...).Effects
+}
+
+func TestService_NoListedEffectGivesTheCardsOwnTags(t *testing.T) {
+	card := cardOf(t, testList,
+		Tag{ID: "a", Slug: "ornithopter-like", Label: "ornithopter like", Direct: true, CardCount: 7, ParentIDs: []string{"p"}},
+		Tag{ID: "p", Slug: "parent", Label: "parent", CardCount: 1},
+	)
+
+	assert.Equal(t, Card{Raw: true, Effects: []Effect{{Name: "ornithopter like", Slug: "ornithopter-like"}}}, card)
+}
+
+func TestService_RawTagsFewestCardsFirstThenSlugFiveAtMost(t *testing.T) {
+	var tags []Tag
+	for slug, count := range map[string]int{"f": 9, "b": 2, "a": 2, "e": 5, "d": 4, "c": 3} {
+		tags = append(tags, Tag{ID: slug, Slug: slug, CardCount: count, Direct: true})
+	}
+
+	assert.Equal(t, []string{"a", "b", "c", "d", "e"}, slugs(effectsOf(t, testList, tags...)))
+}
+
+func TestService_ListedEffectsAreNotRaw(t *testing.T) {
+	card := cardOf(t, testList,
+		Tag{ID: "doubler", Slug: "token-doubler", Direct: true},
+		Tag{ID: "a", Slug: "a", Direct: true},
+	)
+
+	assert.False(t, card.Raw)
+	assert.Equal(t, []string{"token-doubler"}, slugs(card.Effects))
 }
 
 func TestService_AnAncestorOfAnotherEffectIsHidden(t *testing.T) {
@@ -100,10 +133,10 @@ func TestService_NoListedAncestorNoBroader(t *testing.T) {
 }
 
 func TestService_UnknownCardHasNoEffect(t *testing.T) {
-	effects, err := NewService(fakeTags{loaded: true}, testList).ForCard(context.Background(), "unknown")
+	card, err := NewService(fakeTags{loaded: true}, testList).ForCard(context.Background(), "unknown")
 
 	require.NoError(t, err)
-	assert.Equal(t, []Effect{}, effects)
+	assert.Equal(t, Card{Effects: []Effect{}}, card)
 }
 
 func TestService_NothingLoadedYetIsAnError(t *testing.T) {

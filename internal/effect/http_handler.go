@@ -14,7 +14,7 @@ import (
 var oracleIDPattern = regexp.MustCompile(`^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$`)
 
 type cardEffects interface {
-	ForCard(ctx context.Context, oracleID string) ([]Effect, error)
+	ForCard(ctx context.Context, oracleID string) (Card, error)
 }
 
 type Handler struct {
@@ -41,6 +41,7 @@ type broaderResponse struct {
 }
 
 type response struct {
+	Raw     bool             `json:"raw"`
 	Effects []effectResponse `json:"effects"`
 }
 
@@ -50,13 +51,13 @@ func (h *Handler) get(ctx *gin.Context) {
 		ctx.JSON(http.StatusBadRequest, gin.H{"error": "invalid oracle id"})
 		return
 	}
-	effects, err := h.service.ForCard(ctx.Request.Context(), oracleID)
+	card, err := h.service.ForCard(ctx.Request.Context(), oracleID)
 	if err != nil {
 		apierr.Respond(ctx, err, apierr.Mapping{Err: ErrNotLoaded, Status: http.StatusServiceUnavailable})
 		return
 	}
-	body := response{Effects: make([]effectResponse, len(effects))}
-	for i, e := range effects {
+	body := response{Raw: card.Raw, Effects: make([]effectResponse, len(card.Effects))}
+	for i, e := range card.Effects {
 		body.Effects[i] = effectResponse{Name: e.Name, Slug: e.Slug, Broader: (*broaderResponse)(e.Broader)}
 	}
 	ctx.JSON(http.StatusOK, body)

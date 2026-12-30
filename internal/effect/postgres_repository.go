@@ -29,6 +29,7 @@ func (r *PostgresRepository) CardTags(ctx context.Context, oracleID string) ([]T
 		Label     string         `db:"label"`
 		ParentIDs pq.StringArray `db:"parent_ids"`
 		CardCount int            `db:"card_count"`
+		Direct    bool           `db:"direct"`
 	}
 	// UNION drops the tags already reached, so a cycle ends the recursion.
 	err := r.db.SelectContext(ctx, &rows, `
@@ -38,14 +39,15 @@ func (r *PostgresRepository) CardTags(ctx context.Context, oracleID string) ([]T
 			SELECT p.parent_id FROM card JOIN tamiyo.tagger_tag_parents p ON p.tag_id = card.id
 		)
 		SELECT t.id, t.slug, t.label, t.card_count,
-			ARRAY(SELECT p.parent_id::text FROM tamiyo.tagger_tag_parents p WHERE p.tag_id = t.id) AS parent_ids
+			ARRAY(SELECT p.parent_id::text FROM tamiyo.tagger_tag_parents p WHERE p.tag_id = t.id) AS parent_ids,
+			EXISTS (SELECT 1 FROM tamiyo.tagger_taggings g WHERE g.oracle_id = $1 AND g.tag_id = t.id) AS direct
 		FROM card JOIN tamiyo.tagger_tags t ON t.id = card.id`, oracleID)
 	if err != nil {
 		return nil, fmt.Errorf("reading card tags: %w", err)
 	}
 	tags := make([]Tag, len(rows))
 	for i, row := range rows {
-		tags[i] = Tag{ID: row.ID, Slug: row.Slug, Label: row.Label, ParentIDs: row.ParentIDs, CardCount: row.CardCount}
+		tags[i] = Tag{ID: row.ID, Slug: row.Slug, Label: row.Label, ParentIDs: row.ParentIDs, CardCount: row.CardCount, Direct: row.Direct}
 	}
 	return tags, nil
 }
