@@ -84,7 +84,7 @@ func (s *Service) ForCard(ctx context.Context, oracleID string) (Card, error) {
 	for _, t := range tags {
 		if _, listed := s.list.Effects[t.ID]; listed && !s.excluded(t.ID, parents) {
 			candidates[t.ID] = t
-			for id := range ancestors(t.ID, parents) {
+			for id := range strictAncestors(t.ID, parents) {
 				hidden[id] = true
 			}
 		}
@@ -114,7 +114,7 @@ func (s *Service) ForCard(ctx context.Context, oracleID string) (Card, error) {
 	for _, t := range kept[:min(len(kept), maxEffects)] {
 		effect := Effect{Name: s.list.Effects[t.ID].Name, Slug: t.Slug}
 		var wider []Tag
-		for id := range ancestors(t.ID, parents) {
+		for id := range strictAncestors(t.ID, parents) {
 			if a, ok := candidates[id]; ok {
 				wider = append(wider, a)
 			}
@@ -180,5 +180,17 @@ func ancestors(id string, parents map[string][]string) map[string]bool {
 		}
 	}
 	delete(seen, id)
+	return seen
+}
+
+// strictAncestors leaves out the ancestors that also descend from the tag:
+// Tagger's parents can form a cycle, where neither tag is the broader one.
+func strictAncestors(id string, parents map[string][]string) map[string]bool {
+	seen := ancestors(id, parents)
+	for a := range seen {
+		if ancestors(a, parents)[id] {
+			delete(seen, a)
+		}
+	}
 	return seen
 }

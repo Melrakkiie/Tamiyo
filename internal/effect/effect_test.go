@@ -142,6 +142,18 @@ func TestService_ACycleDoesNotHang(t *testing.T) {
 	assert.Equal(t, []string{"token-doubler"}, slugs(effects))
 }
 
+func TestService_TagsThatAreEachOthersParentAreBothKept(t *testing.T) {
+	effects := effectsOf(t, testList,
+		Tag{ID: "doubler", Slug: "token-doubler", CardCount: 1, ParentIDs: []string{"counters"}},
+		Tag{ID: "counters", Slug: "counter-doubler", CardCount: 2, ParentIDs: []string{"doubler"}},
+	)
+
+	assert.Equal(t, []Effect{
+		{Name: "Double les jetons", Slug: "token-doubler"},
+		{Name: "Double les marqueurs", Slug: "counter-doubler"},
+	}, effects)
+}
+
 func TestService_BroaderIsTheListedAncestorWithFewestCards(t *testing.T) {
 	effects := effectsOf(t, testList,
 		Tag{ID: "doubler", Slug: "token-doubler", CardCount: 40, ParentIDs: []string{"tokens", "unlisted"}},
