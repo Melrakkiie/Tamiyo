@@ -68,6 +68,10 @@ _Avoid_: Main deck, mainboard, maindeck
 The number of copies in a deck's main board, owned or pending, proxies and commanders included.
 _Avoid_: Deck size, total cards
 
+**Library**:
+The cards of a deck a player draws from: the copies in its main board, owned or pending, proxies included, without the commander and partner. Shown as "Bibliothèque" in the interface.
+_Avoid_: Draw pile, deck (for the cards drawn from)
+
 **Shared deck**:
 Another user's deck as a viewer sees it, read-only, whether it is public or unlisted. Viewers may be signed out.
 _Avoid_: Public deck (for an unlisted one), foreign deck
